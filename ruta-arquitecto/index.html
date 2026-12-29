@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruta de lectura: arquitecto de software</title>
-<meta name="description" content="Mapa de 11 libros de O'Reilly, en orden, para pasar de desarrollador a arquitecto de software.">
+<meta name="description" content="Mapa de 16 libros de O'Reilly, en orden, para pasar de desarrollador a arquitecto de software.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='white' stroke='%23c8102e' stroke-width='7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@ footer a{color:var(--e2)}
 <div class="marco">
   <header>
     <h1>De desarrollador a arquitecto de software</h1>
-    <p class="intro">Once libros de O'Reilly en el orden en que conviene leerlos. Toca una estación para ver qué saber antes, para qué sirve y qué practicar.</p>
+    <p class="intro">Once libros de O'Reilly en orden, más cinco de base para llegar preparado. Toca una estación para ver qué saber antes, para qué sirve y qué practicar.</p>
   </header>
 
   <div class="barra">
@@ -79,10 +79,11 @@ footer a{color:var(--e2)}
       <label class="op"><input type="radio" name="ruta" value="completa" checked><span>Ruta completa</span></label>
       <label class="op"><input type="radio" name="ruta" value="expres"><span>Primero IA (entrevistas)</span></label>
     </fieldset>
-    <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" max="11" value="0" aria-label="Libros leídos"></progress></div>
+    <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" max="16" value="0" aria-label="Libros leídos"></progress></div>
   </div>
 
   <ul class="claves">
+    <li style="--c:var(--e0)"><i></i>Base (sáltala si la dominas)</li>
     <li style="--c:var(--e1)"><i></i>Mejorar tu código</li>
     <li style="--c:var(--e2)"><i></i>Pensar como arquitecto</li>
     <li style="--c:var(--e3)"><i></i>Especialidad en IA</li>
@@ -104,16 +105,14 @@ footer a{color:var(--e2)}
 <script>
 const O='https://www.oreilly.com/library/view/';
 const L=[
-{id:0,e:0,t:'Base mínima',m:'Antes de subir',a:'Lo que conviene manejar antes o en paralelo',bases:[
- 'Python orientado a objetos: clases, composición, Protocol y dataclasses',
- 'Pruebas con pytest, incluida la simulación de una dependencia externa',
- 'Una API con FastAPI: rutas, validación, errores y capas',
- 'Bases de datos: modelado, índices y transacciones',
- 'Redes: HTTP, latencia, caché y colas',
- 'Git, Docker, CI/CD y un despliegue en la nube']},
-{id:1,e:1,t:'Tidy First?',p:124,a:'Kent Beck, 2023',u:O+'tidy-first/9781098151232',antes:'Leer código sencillo y hacer commits pequeños en Git. No necesitas otro libro.',para:'Ordenar código en pasos pequeños y decidir cuándo vale la pena.',haz:'Toma un archivo desordenado y aplica una mejora por commit.'},
+{id:'A',e:0,t:'Head First Python, 3.ª ed.',p:666,a:'Paul Barry, 2023',u:O+'-/9781492051282',salta:'Ya escribes funciones y clases en Python sin ayuda.',para:'Leer y escribir Python con soltura: funciones, estructuras de datos y una app web sencilla.',haz:'Convierte un notebook tuyo en funciones dentro de un archivo .py.'},
+{id:'B',e:0,t:'Learning Git',p:320,a:'Anna Skoulikari, 2023',u:O+'learning-git/9781098133900',salta:'Ya creas ramas, haces commits pequeños y resuelves conflictos.',para:'Entender commits, ramas y fusiones, que es como se guardan las mejoras de Tidy First?',haz:'Divide un cambio grande en tres commits que se entiendan por separado.'},
+{id:'C',e:0,t:'Learning SQL, 3.ª ed.',p:380,a:'Alan Beaulieu, 2020',u:O+'learning-sql-3rd/9781492057604',salta:'Ya modelas tablas y explicas qué hacen un índice y una transacción.',para:'Consultas, índices y transacciones, la base para diseñar con datos.',haz:'Modela las tablas de tu proyecto y mide una consulta con y sin índice.'},
+{id:'D',e:0,t:'FastAPI',p:277,a:'Bill Lubanovic, 2023',u:O+'-/9781098135492/',salta:'Ya construiste una API con validación, errores y base de datos.',para:'Construir una API en Python, con validación de datos y capas separadas.',haz:'Crea una API de dos endpoints conectada a una base de datos.'},
+{id:'E',e:0,t:'Test-Driven Development with Python, 3.ª ed.',p:712,a:'Harry Percival, 2025',u:O+'-/9781098148706/',salta:'Ya pruebas código que depende de servicios externos.',para:'Escribir pruebas y simular dependencias. Usa Django, pero la técnica sirve igual.',haz:'Prueba una función que llama a un modelo de lenguaje sin gastar tokens. Basta con las primeras partes.'},
+{id:1,e:1,t:'Tidy First?',p:124,a:'Kent Beck, 2023',u:O+'tidy-first/9781098151232',antes:'Python y Git básicos: los libros A y B. Si ya los manejas, empieza directamente aquí.',para:'Ordenar código en pasos pequeños y decidir cuándo vale la pena.',haz:'Toma un archivo desordenado y aplica una mejora por commit.'},
 {id:2,e:1,t:'Head First Design Patterns, 2.ª ed.',p:672,a:'Eric Freeman y Elisabeth Robson, 2020',u:O+'-/9781492077992/',antes:'Clases, interfaces y composición. Los ejemplos están en Java.',para:'Reconocer patrones de diseño y los principios que los sostienen.',haz:'Reescribe en Python el patrón Strategy para poder cambiar de modelo o proveedor.'},
-{id:3,e:1,t:'Architecture Patterns with Python',p:301,a:'Harry Percival y Bob Gregory, 2020',u:O+'architecture-patterns-with/9781492052197',antes:'Pruebas con pytest, una API básica y SQL.',para:'Separar la lógica del negocio de la base de datos y los servicios externos.',haz:'Extrae un repositorio y una capa de servicio, y pruébalos sin base de datos.'},
+{id:3,e:1,t:'Architecture Patterns with Python',p:301,a:'Harry Percival y Bob Gregory, 2020',u:O+'architecture-patterns-with/9781492052197',antes:'Pruebas, una API básica y SQL: los libros C, D y E, o su equivalente.',para:'Separar la lógica del negocio de la base de datos y los servicios externos.',haz:'Extrae un repositorio y una capa de servicio, y pruébalos sin base de datos.'},
 {id:4,e:2,t:'Fundamentals of Software Architecture, 2.ª ed.',p:546,a:'Mark Richards y Neal Ford, 2025',u:O+'fundamentals-of-software/9781098175504/',antes:'Haber construido una aplicación con API y base de datos.',para:'Atributos de calidad, estilos de arquitectura, negociación y liderazgo.',haz:'Elige tres atributos de calidad de tu proyecto y define cómo medirlos.'},
 {id:5,e:2,t:'The C4 Model',p:180,a:'Simon Brown, 2026',u:O+'the-c4-model/9798341660113/',antes:'Casi nada: basta un sistema que quieras explicar.',para:'Dibujar un sistema en niveles, según quién lo va a leer.',haz:'Haz los diagramas de contexto y de contenedores de tu proyecto.'},
 {id:6,e:2,t:'Communication Patterns',p:306,a:'Jacqui Read, 2023',u:O+'communication-patterns/9781098140533',antes:'Tener una decisión técnica que explicar.',para:'Escribir, presentar y defender una arquitectura ante distintos públicos.',haz:'Presenta una decisión en diez minutos a alguien que no sea técnico.'},
@@ -122,9 +121,9 @@ const L=[
 {id:9,e:4,t:'Fundamentals of DevOps and Software Delivery',p:552,a:'Yevgeniy Brikman, 2025',u:O+'fundamentals-of-devops/9781098174583/',antes:'Git, Docker y nociones de nube.',para:'Infraestructura como código, CI/CD, redes y monitoreo.',haz:'Automatiza el despliegue de una API. Puedes leerlo por capítulos.'},
 {id:10,e:4,t:'Designing Data-Intensive Applications, 2.ª ed.',p:650,a:'Martin Kleppmann y Chris Riccomini, 2026',u:O+'designing-data-intensive-applications/9781098119058/',antes:'SQL, índices, transacciones y redes básicas.',para:'Elegir tecnologías de datos y entender qué se sacrifica con cada una.',haz:'Compara dos opciones de almacenamiento para un mismo caso y justifica una.'},
 {id:11,e:4,t:'Software Architecture: The Hard Parts',p:462,a:'Ford, Richards, Sadalage y Dehghani, 2021',u:O+'software-architecture-the/9781492086888',antes:'Fundamentals of Software Architecture, casi completo.',para:'Decidir cuándo dividir un sistema y cómo repartir sus datos.',haz:'Escribe a favor y en contra de separar un módulo de tu proyecto.'}];
-const RUTAS={completa:[0,1,2,3,4,5,6,7,8,9,10,11],expres:[0,8,7,4,1,2,3,5,6,9,10,11]};
-const NOTAS={completa:'No hace falta leerlos todos de corrido: del 9 al 11 funcionan bien como consulta, por capítulos.',
- expres:'Si tienes entrevistas pronto, empieza por los libros de IA y el de fundamentos. Después retoma el resto en su orden.'};
+const RUTAS={completa:['A','B',1,2,'C','D','E',3,4,5,6,7,8,9,10,11],expres:[8,7,4,'A','B',1,2,'C','D','E',3,5,6,9,10,11]};
+const NOTAS={completa:'Los libros con letra son la base: sáltate los que ya domines. Antes de Tidy First? solo van A y B. Del 9 al 11 funcionan bien como consulta, por capítulos.',
+ expres:'Si tienes entrevistas pronto, empieza por los libros de IA y el de fundamentos. Después retoma el resto en su orden. Los libros con letra son la base: sáltate los que ya domines.'};
 const $=s=>document.querySelector(s), mapa=$('#mapa'), svg=$('#mapa svg'), ol=$('#mapa ol'), dlg=$('#ficha');
 let leidos=new Set(), ruta='completa', actual=null;
 try{leidos=new Set(JSON.parse(localStorage.getItem('ruta-arq-leidos')||'[]'))}catch(e){}
@@ -132,19 +131,21 @@ const guardar=()=>{try{localStorage.setItem('ruta-arq-leidos',JSON.stringify([..
 const color=b=>`var(--e${b.e})`;
 
 function dibujar(){
-  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, orden=RUTAS[ruta].map(i=>L[i]);
+  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, orden=RUTAS[ruta].map(i=>L.find(b=>b.id===i)), n=orden.length;
   const alto=vert?92:196, top=vert?52:56, cw=W/cols, pos=[];
   mapa.classList.toggle('vert',vert);
-  mapa.style.height=(vert?top+alto*11+52:top+alto*(12/cols-1)+146)+'px';
+  mapa.style.height=(vert?top+alto*(n-1)+52:top+alto*(Math.ceil(n/cols)-1)+146)+'px';
   ol.innerHTML='';
+  let num=0;
   orden.forEach((b,i)=>{
+    const et=b.e?++num:b.id;
     const f=Math.floor(i/cols), c=i%cols, k=f%2?cols-1-c:c;
     const x=vert?43:cw*(k+.5), y=top+f*alto; pos.push([x,y,f]);
     const li=document.createElement('li'), bt=document.createElement('button');
     bt.className='est'+(leidos.has(b.id)?' leido':''); bt.dataset.id=b.id;
     bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-60,210)}px`;
-    bt.innerHTML=`<span class="punto">${b.id?(leidos.has(b.id)?'✓':i):'0'}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.m||b.p+' páginas'}</span></span>`;
-    bt.setAttribute('aria-label',b.id?`${i}. ${b.t}${leidos.has(b.id)?', leído':''}`:b.t);
+    bt.innerHTML=`<span class="punto">${leidos.has(b.id)?'✓':et}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.p} páginas${b.e?'':' · base'}</span></span>`;
+    bt.setAttribute('aria-label',`${et}. ${b.t}${b.e?'':', base'}${leidos.has(b.id)?', completado':''}`);
     bt.onclick=()=>abrir(b); li.append(bt); ol.append(li);
   });
   svg.setAttribute('viewBox',`0 0 ${W} ${mapa.clientHeight}`);
@@ -156,17 +157,14 @@ function dibujar(){
     }
     return `<path d="${d}" fill="none" style="stroke:${color(orden[i+1])}" stroke-width="10"/>`;
   }).join('');
-  $('#cuenta').textContent=`${leidos.size} de 11 libros leídos`; $('#prog').value=leidos.size; $('#nota').textContent=NOTAS[ruta];
+  $('#cuenta').textContent=`${leidos.size} de 16 libros completados`; $('#prog').value=leidos.size; $('#nota').textContent=NOTAS[ruta];
 }
 function abrir(b){
   actual=b; dlg.style.setProperty('--c',color(b));
-  $('#f-tit').textContent=b.t; $('#f-autor').textContent=b.a+(b.p?` · ${b.p} páginas`:'');
-  $('#f-cuerpo').innerHTML=b.bases?`<ul style="margin-top:1rem">${b.bases.map(x=>`<li>${x}</li>`).join('')}</ul>`
-    :`<h3>Qué saber antes</h3><p>${b.antes}</p><h3>Para qué sirve</h3><p>${b.para}</p><h3>Qué practicar</h3><p>${b.haz}</p>`;
-  $('#f-leido').hidden=$('#f-link').hidden=!b.id;
-  $('#f-leido').style.display=$('#f-link').style.display=b.id?'':'none';
-  $('#f-leido').textContent=leidos.has(b.id)?'Quitar de leídos':'Marcar como leído';
-  if(b.u) $('#f-link').href=b.u;
+  $('#f-tit').textContent=b.t; $('#f-autor').textContent=`${b.a} · ${b.p} páginas`;
+  $('#f-cuerpo').innerHTML=`<h3>${b.salta?'Sáltalo si…':'Qué saber antes'}</h3><p>${b.salta||b.antes}</p><h3>Para qué sirve</h3><p>${b.para}</p><h3>Qué practicar</h3><p>${b.haz}</p>`;
+  $('#f-leido').textContent=leidos.has(b.id)?'Quitar marca':b.e?'Marcar como leído':'Ya lo leí o lo domino';
+  $('#f-link').href=b.u;
   dlg.showModal();
 }
 $('#f-leido').onclick=()=>{leidos.has(actual.id)?leidos.delete(actual.id):leidos.add(actual.id);guardar();dibujar();dlg.close()};
