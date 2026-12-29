@@ -29,12 +29,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:
 .avance{min-width:210px}
 .avance p{margin:0 0 .35rem;font-weight:600}
 progress{width:100%;height:10px;accent-color:var(--e3);display:block}
-.claves{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;list-style:none;margin:0 0 1rem;padding:0;font-size:.95rem}
-.claves li{display:flex;align-items:center;gap:.5rem}
-.claves i{width:26px;height:8px;border-radius:4px;background:var(--c)}
 #mapa{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:10px}
 #mapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #mapa ol{list-style:none;margin:0;padding:0}
+.tramo{position:absolute;left:44px;right:44px;border-left:8px solid var(--c);padding:.1rem 0 .1rem 1rem}
+.tramo h2{margin:0;font-size:1.3rem;line-height:1.25;text-wrap:balance}
+.tramo h2 span{color:var(--c)}
+.tramo p{margin:.25rem 0 0;max-width:70ch;line-height:1.45}
+.tramo .pie{color:var(--suave);font-size:.95rem}
+.tramo a{color:var(--e2)}
+.vert .tramo{left:82px;right:14px;border-left:0;padding:0}
+.vert .tramo h2{font-size:1.15rem}
 .est{position:absolute;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:8px;transform:translateX(-50%)}
 .punto{width:46px;height:46px;flex:none;border-radius:50%;border:6px solid var(--c);background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:1.05rem;line-height:1;padding-top:.12em}
 .est.leido .punto{background:var(--c);color:var(--panel)}
@@ -45,7 +50,6 @@ progress{width:100%;height:10px;accent-color:var(--e3);display:block}
 .vert .tit{margin:0}
 .filtros{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:1.75rem 0 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--borde)}
 .campo{flex:0 1 300px;min-width:0}
-.campo[hidden]{display:none}
 .campo label{display:block;font-weight:600;margin-bottom:.35rem}
 select{appearance:none;width:100%;min-height:48px;font:600 1rem/1.2 Overpass,"Segoe UI",sans-serif;color:var(--tinta);background:var(--panel);border:2px solid var(--suave);border-radius:6px;padding:.5rem 2.6rem .4rem .9rem;cursor:pointer;text-overflow:ellipsis;
   background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),linear-gradient(-45deg,transparent 50%,var(--tinta) 50%);background-size:8px 8px;background-position:right 22px center,right 14px center;background-repeat:no-repeat}
@@ -81,16 +85,13 @@ footer a{color:var(--e2)}
 
   <div class="filtros">
     <div class="campo"><label for="f-rol">Rol</label><select id="f-rol"></select></div>
-    <div class="campo" id="alt" hidden><label for="f-alt">Recorrido</label><select id="f-alt"><option value="0">Ruta completa</option><option value="1"></option></select></div>
     <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" value="0" aria-label="Libros completados"></progress></div>
   </div>
   <div class="resumen" aria-live="polite"><p id="r-intro"></p><p class="leng" id="leng"></p></div>
-  <ul class="claves" id="claves"></ul>
-
-  <main id="mapa"><svg aria-hidden="true"></svg><ol></ol></main>
+  <main id="mapa"><svg aria-hidden="true"></svg><div id="tramos"></div></main>
   <p class="nota" id="nota"></p>
 
-  <footer><p>La selección y el orden de los libros son una propuesta propia. La ruta de arquitecto toma sus etapas de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>. Un libro completado cuenta en todas las rutas. Tu avance se guarda solo en este navegador.</p></footer>
+  <footer><p>La selección y el orden de los libros son una propuesta propia. Las paradas de arquitecto vienen de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>; las de los otros roles son propias. Un libro completado cuenta en todas las rutas. Tu avance se guarda solo en este navegador.</p></footer>
 </div>
 
 <dialog id="ficha" aria-labelledby="f-tit">
@@ -143,74 +144,85 @@ const LIBROS=[
 {id:'seg',t:"The Developer's Playbook for LLM Security",p:200,a:'Steve Wilson, 2024',u:O+'-/9781098162191/',antes:'Conocer cómo se arma una aplicación con LLM.',para:'Prevenir inyección de instrucciones, fugas de datos y otros riesgos de los LLM.',haz:'Intenta que tu propio asistente ignore sus reglas y corrige lo que encuentres.'}];
 const ROLES={
  ml:{n:'Machine Learning Engineer',i:'Lleva modelos a producción y los mantiene funcionando. Pesa tanto la ingeniería de software como el modelado.',
-  et:['Base desde cero','Programación y matemáticas','Modelos','Producción','Escala'],
-  r:[['think','A','B','lpg','linux','C'],['pandas','mate','stats','fluent'],['geron','mldp'],['D','E','docker',7,'reliable'],['spark',10,'go']],
-  nota:'La ruta parte de cero: los libros con letra son la base. No esperes a terminarlos todos para practicar. Los tres centrales son el de Géron, Designing Machine Learning Systems y Designing Data-Intensive Applications. Go es opcional.'},
+  et:[{t:'Base desde cero',d:'Programar, guardar tu trabajo con Git, usar la terminal y consultar datos.',r:['think','A','B','lpg','linux','C']},
+   {t:'Datos y matemáticas',d:'Limpieza de datos, álgebra lineal, cálculo, probabilidad, estadística y Python avanzado.',r:['pandas','mate','stats','fluent']},
+   {t:'Modelos',d:'Entrenar, evaluar y comparar modelos, de la regresión a los transformers.',r:['geron','mldp']},
+   {t:'Producción',d:'APIs, pruebas, contenedores, despliegue, monitoreo y reentrenamiento.',r:['D','E','docker',7,'reliable']},
+   {t:'Escala',d:'Datos que no caben en una máquina, sistemas distribuidos y servicios rápidos.',r:['spark',10,'go']}],
+  nota:'No esperes a terminar todos los libros para practicar. Los tres centrales son el de Géron, Designing Machine Learning Systems y Designing Data-Intensive Applications. Go es opcional.'},
  ai:{n:'AI Engineer',i:'Construye productos con modelos ya entrenados: RAG, agentes y evaluación. Pesa más la ingeniería de aplicaciones que entrenar modelos.',
-  et:['Base desde cero','Construir aplicaciones','Entender los modelos','RAG, servicios y agentes','Evaluar y proteger'],
-  r:[['think','A','B','lpg','linux','C'],['D','docker','html','js','ts'],['mate','llm','prompt',8],['langchain','genai','agentes'],['evals','seg']],
-  nota:'La ruta parte de cero: los libros con letra son la base. Los tres centrales son AI Engineering, Hands-On Large Language Models y Evals for AI Engineers. HTML, JavaScript y TypeScript sirven para crear la interfaz.'},
- arq:{n:'Arquitecto de software',i:'Decide cómo se organiza un sistema y explica por qué. La ruta empieza por aprender a programar.',
-  et:['Base desde cero','Mejorar tu código','Pensar como arquitecto','Especialidad en IA','Profundizar'],
-  r:[['think','A','B','lpg'],[1,2],['C','D','E'],[3],[4,5,6],[7,8],[9,10,11]],c:[0,1,0,1,2,3,4],
-  nota:'La ruta parte de cero: los libros con letra son la base. Los tres últimos funcionan bien como consulta, por capítulos.',
-  alt:{n:'Primero IA (entrevistas)',r:[[8,7],[4],['think','A','B','lpg'],[1,2],['C','D','E'],[3],[5,6],[9,10,11]],c:[3,2,0,1,0,1,2,4],nota:'Este recorrido sí supone que ya programas. Si tienes entrevistas pronto, empieza por los libros de IA y el de fundamentos. Después retoma el resto en su orden.'}}};
+  et:[{t:'Base desde cero',d:'Programar, guardar tu trabajo con Git, usar la terminal y consultar datos.',r:['think','A','B','lpg','linux','C']},
+   {t:'Construir aplicaciones',d:'APIs, contenedores, páginas web e interfaces con JavaScript y TypeScript.',r:['D','docker','html','js','ts']},
+   {t:'Entender los modelos',d:'Matemáticas básicas, tokens, embeddings, instrucciones y elección de modelos.',r:['mate','llm','prompt',8]},
+   {t:'RAG, servicios y agentes',d:'Conectar modelos con tus datos, servirlos a usuarios y darles herramientas.',r:['langchain','genai','agentes']},
+   {t:'Evaluar y proteger',d:'Análisis de errores, pruebas, monitoreo, inyección de instrucciones y fugas de datos.',r:['evals','seg']}],
+  nota:'Los tres libros centrales son AI Engineering, Hands-On Large Language Models y Evals for AI Engineers.'},
+ arq:{n:'Arquitecto de software',i:'Decide cómo se organiza un sistema y explica por qué. Sigue las cuatro paradas del video de Manuel Zapata, con una base previa.',
+  et:[{t:'Base desde cero',d:'Esta parte no está en el video, que supone que ya programas: Python, Git, terminal, SQL y una primera API.',r:['think','A','B','lpg','C','D']},
+   {t:'Crecer como desarrollador',d:'Refactorización, principios de diseño, pruebas unitarias y patrones de diseño.',v:52,r:[1,2,'E',3]},
+   {t:'Conocimientos',d:'Atributos de calidad, patrones de arquitectura y diagramas, como el modelo C4.',v:241,r:[4,5,11]},
+   {t:'Habilidades blandas',d:'Negociación, liderazgo y comunicación. Repasa también la parte III de Fundamentals of Software Architecture.',v:320,r:[6]},
+   {t:'Amplitud técnica',d:'DevOps, nube, tendencias tecnológicas y conocimiento de tu industria.',v:403,r:[9,10,7,8]}],
+  nota:'Zapata aclara que las paradas no tienen que ser lineales: puedes trabajar las habilidades blandas desde el inicio. Los libros más densos funcionan bien como consulta, por capítulos.'}};
 const TRAS={A:['think'],linux:['lpg'],D:['A'],E:['A','B'],1:['A','B'],2:['A'],3:['C','D','E'],4:['C','D'],7:['geron'],8:['A','llm'],9:['B','lpg','docker'],10:['C'],11:[4],pandas:['A'],mate:['A'],stats:['pandas'],fluent:['A'],geron:['pandas','mate'],mldp:['geron'],docker:['lpg'],reliable:[7],spark:['C','pandas'],go:['A'],js:['html'],ts:['js'],llm:['A'],prompt:['llm'],langchain:['A','llm'],genai:['D','docker'],agentes:['langchain'],evals:['langchain'],seg:['langchain']};
 const PRONTO=['Data Engineer','Data Scientist','Data Analyst','MLOps Engineer'];
-const $=s=>document.querySelector(s), mapa=$('#mapa'), svg=$('#mapa svg'), ol=$('#mapa ol'), dlg=$('#ficha');
+const $=s=>document.querySelector(s), mapa=$('#mapa'), svg=$('#mapa svg'), ol=$('#tramos'), dlg=$('#ficha');
 const libro=id=>LIBROS.find(b=>b.id===id);
-let leidos=new Set(), rol='ml', alt=false, actual=null;
+let leidos=new Set(), rol='ml', actual=null;
 try{leidos=new Set(JSON.parse(localStorage.getItem('ruta-arq-leidos')||'[]'))}catch(e){}
 const guardar=()=>{try{localStorage.setItem('ruta-arq-leidos',JSON.stringify([...leidos]))}catch(e){}};
 const color=b=>`var(--e${b.e})`;
-function secuencia(R,otra){
-  const v=otra&&R.alt||R, c=v.c||v.r.map((_,i)=>i);
-  return v.r.flatMap((g,i)=>g.map(id=>({...libro(id),e:c[i]})));
-}
+const secuencia=R=>R.et.flatMap((x,i)=>x.r.map(id=>({...libro(id),e:i})));
 function pintarRol(){
   const R=ROLES[rol];
   $('#f-rol').value=rol; $('#r-intro').textContent=R.i; document.title=`${R.n}: ruta de lectura`;
   const ls=[...new Set(secuencia(R).flatMap(b=>(b.l||'').split(/, | y /)).filter(Boolean))];
   $('#leng').innerHTML=`<b>Lenguajes y herramientas:</b> ${ls.join(', ')}`;
-  $('#claves').innerHTML=R.et.map((t,i)=>`<li style="--c:var(--e${i})"><i></i>${t}</li>`).join('');
-  $('#alt').hidden=!R.alt; if(R.alt) $('#f-alt').options[1].textContent=R.alt.n;
-  $('#f-alt').value=alt?'1':'0';
   dibujar();
 }
+const reloj=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;
 function dibujar(){
-  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, orden=secuencia(ROLES[rol],alt), n=orden.length;
-  const alto=vert?92:196, top=vert?52:56, cw=W/cols, pos=[];
-  mapa.classList.toggle('vert',vert);
-  mapa.style.height=(vert?top+alto*(n-1)+52:top+alto*(Math.ceil(n/cols)-1)+146)+'px';
-  ol.innerHTML='';
-  let num=0, let_=0;
-  orden.forEach((b,i)=>{
-    const et=b.e?++num:'ABCDEFGH'[let_++];
-    const f=Math.floor(i/cols), c=i%cols, k=f%2?cols-1-c:c;
-    const x=vert?43:cw*(k+.5), y=top+f*alto; pos.push([x,y,f]);
-    const li=document.createElement('li'), bt=document.createElement('button');
-    bt.className='est'+(leidos.has(b.id)?' leido':''); bt.dataset.id=b.id;
-    bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-60,210)}px`;
-    bt.innerHTML=`<span class="punto">${leidos.has(b.id)?'✓':et}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.l?b.l+' · ':''}${b.p} págs.</span></span>`;
-    bt.setAttribute('aria-label',`${et}. ${b.t}${b.e?'':', base'}${leidos.has(b.id)?', completado':''}`);
-    bt.onclick=()=>abrir(b); li.append(bt); ol.append(li);
+  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, cw=W/cols, orden=secuencia(ROLES[rol]), n=orden.length;
+  mapa.classList.toggle('vert',vert); ol.innerHTML='';
+  const pos=[]; let y=0, f=-1, num=0, let_=0;
+  ROLES[rol].et.forEach((et,e)=>{
+    const hechos=et.r.filter(id=>leidos.has(id)).length;
+    const sec=document.createElement('section'), cab=document.createElement('div'), lista=document.createElement('ol');
+    cab.className='tramo'; cab.style.setProperty('--c',`var(--e${e})`);
+    cab.innerHTML=`<h2>${e?`<span>Parada ${e}:</span> `:''}${et.t}</h2><p>${et.d}</p><p class="pie">${hechos} de ${et.r.length} ${et.r.length===1?'libro':'libros'}${et.v?` · <a href="https://www.youtube.com/watch?v=4La3bojn-W8&t=${et.v}s">Ver en el video, minuto ${reloj(et.v)}</a>`:''}</p>`;
+    sec.append(cab,lista); ol.append(sec);
+    const arriba=e?y+(vert?58:140):28; cab.style.top=arriba+'px';
+    y=arriba+cab.offsetHeight+(vert?46:52);
+    et.r.forEach((id,i)=>{
+      const b={...libro(id),e}, c=i%cols;
+      if(c===0){ f++; if(i) y+=vert?92:176; }
+      const k=f%2?cols-1-c:c, x=vert?43:cw*(k+.5), marca=e?++num:'ABCDEFGH'[let_++];
+      pos.push([x,y,f,e]);
+      const li=document.createElement('li'), bt=document.createElement('button');
+      bt.className='est'+(leidos.has(id)?' leido':''); bt.dataset.id=id;
+      bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-60,210)}px`;
+      bt.innerHTML=`<span class="punto">${leidos.has(id)?'✓':marca}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.l?b.l+' · ':''}${b.p} págs.</span></span>`;
+      bt.setAttribute('aria-label',`${marca}. ${b.t}${leidos.has(id)?', completado':''}`);
+      bt.onclick=()=>abrir(b); li.append(bt); lista.append(li);
+    });
   });
+  mapa.style.height=y+(vert?56:142)+'px';
   svg.setAttribute('viewBox',`0 0 ${W} ${mapa.clientHeight}`);
   svg.innerHTML=pos.slice(1).map((p,i)=>{
     const q=pos[i]; let d=`M${q[0]} ${q[1]}L${p[0]} ${p[1]}`;
-    if(!vert&&p[2]!==q[2]){ // vuelta por el borde hacia la fila siguiente
+    if(!vert&&p[2]!==q[2]){ // sigue hasta el borde y baja a la fila siguiente
       const der=q[2]%2===0, b=der?W-14:14, r=18, s=der?-1:1;
       d=`M${q[0]} ${q[1]}H${b+s*r}Q${b} ${q[1]} ${b} ${q[1]+r}V${p[1]-r}Q${b} ${p[1]} ${b+s*r} ${p[1]}H${p[0]}`;
     }
-    return `<path d="${d}" fill="none" style="stroke:${color(orden[i+1])}" stroke-width="10"/>`;
+    return `<path d="${d}" fill="none" style="stroke:var(--e${p[3]})" stroke-width="10"/>`;
   }).join('');
   const h=orden.filter(b=>leidos.has(b.id)).length;
-  $('#cuenta').textContent=`${h} de ${n} libros completados`; $('#prog').max=n; $('#prog').value=h; $('#nota').textContent=(alt&&ROLES[rol].alt||ROLES[rol]).nota;
+  $('#cuenta').textContent=`${h} de ${n} libros completados`; $('#prog').max=n; $('#prog').value=h; $('#nota').textContent=ROLES[rol].nota;
 }
 function abrir(b){
   actual=b; dlg.style.setProperty('--c',color(b));
   $('#f-tit').textContent=b.t; $('#f-autor').textContent=`${b.a} · ${b.p} páginas${b.l?' · '+b.l:''}`;
-  const q=secuencia(ROLES[rol],alt).map(x=>x.id), previos=(TRAS[b.id]||[]).filter(x=>q.includes(x)&&q.indexOf(x)<q.indexOf(b.id));
+  const q=secuencia(ROLES[rol]).map(x=>x.id), previos=(TRAS[b.id]||[]).filter(x=>q.includes(x)&&q.indexOf(x)<q.indexOf(b.id));
   $('#f-cuerpo').innerHTML=`<h3>Qué necesitas antes</h3><p>${b.antes}</p>`
     +(previos.length?`<h3>Lee primero</h3><ul>${previos.map(x=>`<li>${libro(x).t}${leidos.has(x)?' (completado)':''}</li>`).join('')}</ul>`:'')
     +`<h3>Para qué sirve</h3><p>${b.para}</p><h3>Qué practicar</h3><p>${b.haz}</p>`
@@ -225,9 +237,9 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onclose=()=>{const b=actual&&ol.querySelector(`[data-id="${actual.id}"]`);if(b)b.focus()};
 $('#f-rol').innerHTML=Object.entries(ROLES).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')+`<optgroup label="Próximamente">${PRONTO.map(n=>`<option disabled>${n}</option>`).join('')}</optgroup>`;
 $('#f-rol').onchange=e=>{location.hash=e.target.value};
-$('#f-alt').onchange=e=>{alt=e.target.value==='1';dibujar()};
+
 let ancho=0; new ResizeObserver(()=>{if(mapa.clientWidth!==ancho){ancho=mapa.clientWidth;dibujar()}}).observe(mapa);
-function ir(){const h=location.hash.slice(1); rol=ROLES[h]?h:'ml'; alt=false; pintarRol()}
+function ir(){const h=location.hash.slice(1); rol=ROLES[h]?h:'ml'; pintarRol()}
 addEventListener('hashchange',ir); ir();
 </script>
 </body>
