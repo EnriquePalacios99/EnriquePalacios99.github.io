@@ -25,14 +25,7 @@ body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.55 Over
 .marco{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 .75rem;max-width:18ch;text-wrap:balance}
 .intro{margin:0;max-width:60ch;color:var(--suave)}
-.barra{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:2rem 0 1rem}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-legend{float:left;width:100%;font-weight:600;margin-bottom:.4rem;padding:0}
-.op{position:relative}
-.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.op span{display:block;padding:.6rem 1rem;border:2px solid var(--borde);border-radius:6px;background:var(--panel);font-weight:600}
-.op input:checked+span{border-color:var(--tinta);background:var(--tinta);color:var(--fondo)}
-.op input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:3px}
 .avance{min-width:210px}
 .avance p{margin:0 0 .35rem;font-weight:600}
 progress{width:100%;height:10px;accent-color:var(--e3);display:block}
@@ -47,23 +40,22 @@ progress{width:100%;height:10px;accent-color:var(--e3);display:block}
 .est.leido .punto{background:var(--c);color:var(--panel)}
 .est:hover .tit{text-decoration:underline;text-underline-offset:3px}
 .tit{font-weight:600;line-height:1.25;margin-top:.6rem}
-.meta{color:var(--suave);font-size:.875rem;margin-top:.15rem}
+.meta{display:block;color:var(--suave);font-size:.875rem;line-height:1.3;margin-top:.15rem}
 .vert .est{flex-direction:row;text-align:left;transform:none;gap:1rem;align-items:center}
 .vert .tit{margin:0}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;list-style:none;margin:1.75rem 0 0;padding:0}
-.menu a,.menu span.pronto{display:block;height:100%;padding:.7rem 1rem;border:2px solid var(--borde);border-radius:6px;background:var(--panel);color:inherit;text-decoration:none;font-weight:600;line-height:1.3}
-.menu small{display:block;font-weight:400;font-size:.875rem;color:var(--suave);margin-top:.15rem}
-@media (max-width:520px){.menu{grid-template-columns:1fr 1fr}.menu a,.menu span.pronto{padding:.6rem .7rem}}
-.menu a:hover{border-color:var(--suave)}
-.menu a[aria-current]{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
-.menu a[aria-current] small{color:inherit}
-.menu span.pronto{background:none;border-style:dashed;color:var(--suave)}
-h2{font-size:1.6rem;line-height:1.2;margin:0 0 .3rem;text-wrap:balance}
-.rol{flex:1 1 420px}
-.leng{margin:0 0 1rem}
-.leng b{font-weight:600}
-fieldset[hidden]{display:none}
-#alt{margin-bottom:1rem}
+.filtros{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:1.75rem 0 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--borde)}
+.campo{flex:0 1 300px;min-width:0}
+.campo[hidden]{display:none}
+.campo label{display:block;font-weight:600;margin-bottom:.35rem}
+select{appearance:none;width:100%;min-height:48px;font:600 1rem/1.2 Overpass,"Segoe UI",sans-serif;color:var(--tinta);background:var(--panel);border:2px solid var(--suave);border-radius:6px;padding:.5rem 2.6rem .4rem .9rem;cursor:pointer;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),linear-gradient(-45deg,transparent 50%,var(--tinta) 50%);background-size:8px 8px;background-position:right 22px center,right 14px center;background-repeat:no-repeat}
+select:hover{border-color:var(--tinta)}
+select:focus-visible{outline:3px solid var(--e2);outline-offset:2px}
+.filtros .avance{margin-left:auto}
+.resumen{margin:0 0 1.25rem}
+.resumen p{margin:0;max-width:75ch}
+.leng{color:var(--suave);margin-top:.35rem!important}
+@media (max-width:620px){.campo,.filtros .avance{flex:1 1 100%}}
 .nota{color:var(--suave);margin:1rem 0 0;max-width:70ch}
 dialog{border:1px solid var(--borde);border-top:8px solid var(--c);border-radius:10px;background:var(--panel);color:var(--tinta);width:min(560px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:1.5rem;overflow:auto}
 dialog::backdrop{background:rgb(8 16 22/.6)}
@@ -84,27 +76,21 @@ footer a{color:var(--e2)}
 <div class="marco">
   <header>
     <h1>Rutas para roles de datos</h1>
-    <p class="intro">Qué libros de O'Reilly leer, y en qué orden, según el rol que buscas. Todas empiezan desde cero. Un libro que ya marcaste cuenta en todas las rutas.</p>
+    <p class="intro">Elige un rol y mira qué libros de O'Reilly leer, en orden y desde cero.</p>
   </header>
 
-  <nav aria-label="Roles"><ul class="menu" id="menu"></ul></nav>
-
-  <div class="barra">
-    <div class="rol"><h2 id="r-nom"></h2><p class="intro" id="r-intro"></p></div>
+  <div class="filtros">
+    <div class="campo"><label for="f-rol">Rol</label><select id="f-rol"></select></div>
+    <div class="campo" id="alt" hidden><label for="f-alt">Recorrido</label><select id="f-alt"><option value="0">Ruta completa</option><option value="1"></option></select></div>
     <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" value="0" aria-label="Libros completados"></progress></div>
   </div>
-  <p class="leng" id="leng"></p>
-  <fieldset id="alt" hidden>
-    <legend>Elige tu recorrido</legend>
-    <label class="op"><input type="radio" name="ruta" value="0" checked><span>Ruta completa</span></label>
-    <label class="op"><input type="radio" name="ruta" value="1"><span id="alt-nom"></span></label>
-  </fieldset>
+  <div class="resumen" aria-live="polite"><p id="r-intro"></p><p class="leng" id="leng"></p></div>
   <ul class="claves" id="claves"></ul>
 
   <main id="mapa"><svg aria-hidden="true"></svg><ol></ol></main>
   <p class="nota" id="nota"></p>
 
-  <footer><p>La selección y el orden de los libros son una propuesta propia. La ruta de arquitecto toma sus etapas de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>. Tu avance se guarda solo en este navegador.</p></footer>
+  <footer><p>La selección y el orden de los libros son una propuesta propia. La ruta de arquitecto toma sus etapas de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>. Un libro completado cuenta en todas las rutas. Tu avance se guarda solo en este navegador.</p></footer>
 </div>
 
 <dialog id="ficha" aria-labelledby="f-tit">
@@ -183,15 +169,12 @@ function secuencia(R,otra){
 }
 function pintarRol(){
   const R=ROLES[rol];
-  $('#menu').innerHTML=Object.entries(ROLES).map(([k,x])=>{
-    const q=secuencia(x); return `<li><a href="#${k}"${k===rol?' aria-current="page"':''}>${x.n}<small>${q.filter(b=>leidos.has(b.id)).length} de ${q.length} libros</small></a></li>`;
-  }).join('')+PRONTO.map(n=>`<li><span class="pronto">${n}<small>Próximamente</small></span></li>`).join('');
-  $('#r-nom').textContent=R.n; $('#r-intro').textContent=R.i; document.title=`${R.n}: ruta de lectura`;
+  $('#f-rol').value=rol; $('#r-intro').textContent=R.i; document.title=`${R.n}: ruta de lectura`;
   const ls=[...new Set(secuencia(R).flatMap(b=>(b.l||'').split(/, | y /)).filter(Boolean))];
   $('#leng').innerHTML=`<b>Lenguajes y herramientas:</b> ${ls.join(', ')}`;
   $('#claves').innerHTML=R.et.map((t,i)=>`<li style="--c:var(--e${i})"><i></i>${t}</li>`).join('');
-  $('#alt').hidden=!R.alt; if(R.alt) $('#alt-nom').textContent=R.alt.n;
-  document.querySelectorAll('[name=ruta]').forEach(x=>x.checked=(x.value==='1')===alt);
+  $('#alt').hidden=!R.alt; if(R.alt) $('#f-alt').options[1].textContent=R.alt.n;
+  $('#f-alt').value=alt?'1':'0';
   dibujar();
 }
 function dibujar(){
@@ -208,7 +191,7 @@ function dibujar(){
     const li=document.createElement('li'), bt=document.createElement('button');
     bt.className='est'+(leidos.has(b.id)?' leido':''); bt.dataset.id=b.id;
     bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-60,210)}px`;
-    bt.innerHTML=`<span class="punto">${leidos.has(b.id)?'✓':et}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.l?b.l+' · ':''}${b.p} págs.</span></span>`;
+    bt.innerHTML=`<span class="punto">${leidos.has(b.id)?'✓':et}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.l?b.l+' · ':''}${b.p} págs.</span></span>`;
     bt.setAttribute('aria-label',`${et}. ${b.t}${b.e?'':', base'}${leidos.has(b.id)?', completado':''}`);
     bt.onclick=()=>abrir(b); li.append(bt); ol.append(li);
   });
@@ -240,7 +223,9 @@ $('#f-leido').onclick=()=>{leidos.has(actual.id)?leidos.delete(actual.id):leidos
 $('#f-cerrar').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onclose=()=>{const b=actual&&ol.querySelector(`[data-id="${actual.id}"]`);if(b)b.focus()};
-document.querySelectorAll('[name=ruta]').forEach(r=>r.onchange=()=>{alt=r.value==='1';dibujar()});
+$('#f-rol').innerHTML=Object.entries(ROLES).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')+`<optgroup label="Próximamente">${PRONTO.map(n=>`<option disabled>${n}</option>`).join('')}</optgroup>`;
+$('#f-rol').onchange=e=>{location.hash=e.target.value};
+$('#f-alt').onchange=e=>{alt=e.target.value==='1';dibujar()};
 let ancho=0; new ResizeObserver(()=>{if(mapa.clientWidth!==ancho){ancho=mapa.clientWidth;dibujar()}}).observe(mapa);
 function ir(){const h=location.hash.slice(1); rol=ROLES[h]?h:'ml'; alt=false; pintarRol()}
 addEventListener('hashchange',ir); ir();
