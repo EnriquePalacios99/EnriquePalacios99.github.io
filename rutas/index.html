@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas de lectura para roles de datos</title>
+<meta name="description" content="Mapas de libros de O'Reilly, en orden, para Machine Learning Engineer, AI Engineer y arquitecto de software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='white' stroke='%23c8102e' stroke-width='7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f3f6f8; --panel:#ffffff; --tinta:#14212b; --suave:#50616e; --borde:#cbd5dc;
+  --e0:#50616e; --e1:#c8102e; --e2:#0b64a8; --e3:#0a7a4b; --e4:#7a3fa0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --fondo:#101a22; --panel:#1a2731; --tinta:#eaf0f4; --suave:#a5b5c1; --borde:#364754;
+  --e0:#a5b5c1; --e1:#ff6b78; --e2:#5fb2f2; --e3:#4fc890; --e4:#c795ea;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.55 Overpass,"Segoe UI",sans-serif}
+.marco{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 .75rem;max-width:18ch;text-wrap:balance}
+.intro{margin:0;max-width:60ch;color:var(--suave)}
+.barra{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:2rem 0 1rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+legend{float:left;width:100%;font-weight:600;margin-bottom:.4rem;padding:0}
+.op{position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:block;padding:.6rem 1rem;border:2px solid var(--borde);border-radius:6px;background:var(--panel);font-weight:600}
+.op input:checked+span{border-color:var(--tinta);background:var(--tinta);color:var(--fondo)}
+.op input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:3px}
+.avance{min-width:210px}
+.avance p{margin:0 0 .35rem;font-weight:600}
+progress{width:100%;height:10px;accent-color:var(--e3);display:block}
+.claves{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;list-style:none;margin:0 0 1rem;padding:0;font-size:.95rem}
+.claves li{display:flex;align-items:center;gap:.5rem}
+.claves i{width:26px;height:8px;border-radius:4px;background:var(--c)}
+#mapa{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:10px}
+#mapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mapa ol{list-style:none;margin:0;padding:0}
+.est{position:absolute;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:8px;transform:translateX(-50%)}
+.punto{width:46px;height:46px;flex:none;border-radius:50%;border:6px solid var(--c);background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:1.05rem;line-height:1;padding-top:.12em}
+.est.leido .punto{background:var(--c);color:var(--panel)}
+.est:hover .tit{text-decoration:underline;text-underline-offset:3px}
+.tit{font-weight:600;line-height:1.25;margin-top:.6rem}
+.meta{color:var(--suave);font-size:.875rem;margin-top:.15rem}
+.vert .est{flex-direction:row;text-align:left;transform:none;gap:1rem;align-items:center}
+.vert .tit{margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;list-style:none;margin:1.75rem 0 0;padding:0}
+.menu a,.menu span.pronto{display:block;height:100%;padding:.7rem 1rem;border:2px solid var(--borde);border-radius:6px;background:var(--panel);color:inherit;text-decoration:none;font-weight:600;line-height:1.3}
+.menu small{display:block;font-weight:400;font-size:.875rem;color:var(--suave);margin-top:.15rem}
+@media (max-width:520px){.menu{grid-template-columns:1fr 1fr}.menu a,.menu span.pronto{padding:.6rem .7rem}}
+.menu a:hover{border-color:var(--suave)}
+.menu a[aria-current]{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+.menu a[aria-current] small{color:inherit}
+.menu span.pronto{background:none;border-style:dashed;color:var(--suave)}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 .3rem;text-wrap:balance}
+.rol{flex:1 1 420px}
+.leng{margin:0 0 1rem}
+.leng b{font-weight:600}
+fieldset[hidden]{display:none}
+#alt{margin-bottom:1rem}
+.nota{color:var(--suave);margin:1rem 0 0;max-width:70ch}
+dialog{border:1px solid var(--borde);border-top:8px solid var(--c);border-radius:10px;background:var(--panel);color:var(--tinta);width:min(560px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:1.5rem;overflow:auto}
+dialog::backdrop{background:rgb(8 16 22/.6)}
+dialog h2{margin:0;font-size:1.5rem;line-height:1.2;text-wrap:balance}
+dialog h3{margin:1.1rem 0 .2rem;font-size:1rem}
+dialog p{margin:0}
+dialog ul{margin:.2rem 0 0;padding-left:1.2rem}
+.autor{color:var(--suave);margin-top:.3rem!important}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.acciones>*{font:inherit;font-weight:600;border-radius:6px;padding:.6rem 1rem;border:2px solid var(--borde);background:none;color:inherit;text-decoration:none;cursor:pointer}
+.acciones .principal{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--borde);color:var(--suave);font-size:.95rem}
+footer p{margin:0;max-width:75ch}
+footer a{color:var(--e2)}
+</style>
+</head>
+<body>
+<div class="marco">
+  <header>
+    <h1>Rutas para roles de datos</h1>
+    <p class="intro">Qué libros de O'Reilly leer, y en qué orden, según el rol que buscas. Todas empiezan desde cero. Un libro que ya marcaste cuenta en todas las rutas.</p>
+  </header>
+
+  <nav aria-label="Roles"><ul class="menu" id="menu"></ul></nav>
+
+  <div class="barra">
+    <div class="rol"><h2 id="r-nom"></h2><p class="intro" id="r-intro"></p></div>
+    <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" value="0" aria-label="Libros completados"></progress></div>
+  </div>
+  <p class="leng" id="leng"></p>
+  <fieldset id="alt" hidden>
+    <legend>Elige tu recorrido</legend>
+    <label class="op"><input type="radio" name="ruta" value="0" checked><span>Ruta completa</span></label>
+    <label class="op"><input type="radio" name="ruta" value="1"><span id="alt-nom"></span></label>
+  </fieldset>
+  <ul class="claves" id="claves"></ul>
+
+  <main id="mapa"><svg aria-hidden="true"></svg><ol></ol></main>
+  <p class="nota" id="nota"></p>
+
+  <footer><p>La selección y el orden de los libros son una propuesta propia. La ruta de arquitecto toma sus etapas de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>. Tu avance se guarda solo en este navegador.</p></footer>
+</div>
+
+<dialog id="ficha" aria-labelledby="f-tit">
+  <h2 id="f-tit"></h2><p class="autor" id="f-autor"></p>
+  <div id="f-cuerpo"></div>
+  <div class="acciones"><button class="principal" id="f-leido"></button><a id="f-link" target="_blank" rel="noopener">Ver en O'Reilly</a><button id="f-cerrar">Cerrar</button></div>
+</dialog>
+
+<script>
+const O='https://www.oreilly.com/library/view/';
+const LIBROS=[
+{id:'think',l:'Python',t:'Think Python, 3.ª ed.',p:328,a:'Allen Downey, 2024',u:O+'think-python-3rd/9781098155421/',salta:'Resuelves ejercicios cortos con variables, condiciones, bucles y funciones.',antes:'Nada. Empieza aquí aunque nunca hayas programado.',para:'Aprender a programar desde cero y a pensar los problemas paso a paso.',haz:'Haz un programa que lea una lista de gastos y calcule el total por categoría.'},
+{id:'lpg',l:'Bash',t:'Linux Pocket Guide, 4.ª ed.',p:352,a:'Daniel J. Barrett, 2024',u:O+'-/9781098157951/',salta:'Creas, mueves y buscas archivos desde la terminal sin usar el ratón.',antes:'Nada. Lee la introducción y los comandos de archivos; el resto es de consulta.',para:'Perderle el miedo a la terminal y conocer los comandos de todos los días.',haz:'Durante una semana, maneja tus carpetas solo desde la terminal.'},
+{id:'stats',l:'Python',t:'Think Stats, 3.ª ed.',p:324,a:'Allen Downey, 2025',u:O+'think-stats-3rd/9781098190248/',antes:'Python y pandas básicos.',para:'Entender distribuciones, pruebas de hipótesis y regresión programándolas.',haz:'Plantea una pregunta sobre un conjunto de datos y respóndela con una prueba.'},
+{id:'html',l:'HTML y CSS',t:'Head First HTML and CSS, 2.ª ed.',p:768,a:'Elisabeth Robson y Eric Freeman, 2012',u:O+'-/9781449324469/',salta:'Creas una página con títulos, enlaces, formulario y estilos propios.',antes:'Nada. Es de 2012: sirve para las bases, pero no cubre técnicas actuales como Grid.',para:'Entender cómo se arma una página web antes de darle vida con JavaScript.',haz:'Haz la página de un chat, todavía sin funcionar: mensajes, cuadro de texto y botón.'},
+{id:'A',l:'Python',t:'Head First Python, 3.ª ed.',p:666,a:'Paul Barry, 2023',u:O+'-/9781492051282',salta:'Escribes funciones y clases en Python sin ayuda.',antes:'Saber qué son variables, condiciones y funciones.',para:'Leer y escribir Python con soltura: funciones, estructuras de datos y una app web sencilla.',haz:'Convierte un notebook tuyo en funciones dentro de un archivo .py.'},
+{id:'B',l:'Git',t:'Learning Git',p:320,a:'Anna Skoulikari, 2023',u:O+'learning-git/9781098133900',salta:'Creas ramas, haces commits pequeños y resuelves conflictos.',antes:'Nada. Explica Git desde el principio.',para:'Entender commits, ramas y fusiones, que es como se guardan las mejoras de Tidy First?',haz:'Divide un cambio grande en tres commits que se entiendan por separado.'},
+{id:'C',l:'SQL',t:'Learning SQL, 3.ª ed.',p:380,a:'Alan Beaulieu, 2020',u:O+'learning-sql-3rd/9781492057604',salta:'Modelas tablas y explicas qué hacen un índice y una transacción.',antes:'Nada. Explica las bases de datos desde el principio.',para:'Consultas, índices y transacciones, la base para diseñar con datos.',haz:'Modela las tablas de tu proyecto y mide una consulta con y sin índice.'},
+{id:'D',l:'Python',t:'FastAPI',p:277,a:'Bill Lubanovic, 2023',u:O+'-/9781098135492/',antes:'Funciones, clases y tipos en Python.',salta:'Construiste una API con validación, errores y base de datos.',para:'Construir una API en Python, con validación de datos y capas separadas.',haz:'Crea una API de dos endpoints conectada a una base de datos.'},
+{id:'E',l:'Python',t:'Test-Driven Development with Python, 3.ª ed.',p:712,a:'Harry Percival, 2025',u:O+'-/9781098148706/',salta:'Pruebas código que depende de servicios externos.',antes:'Python y Git básicos.',para:'Escribir pruebas y simular dependencias. Usa Django, pero la técnica sirve igual.',haz:'Prueba una función que llama a un modelo de lenguaje sin gastar tokens. Basta con las primeras partes.'},
+{id:1,t:'Tidy First?',p:124,a:'Kent Beck, 2023',u:O+'tidy-first/9781098151232',antes:'Python y Git básicos. Si ya los manejas, empieza directamente aquí.',para:'Ordenar código en pasos pequeños y decidir cuándo vale la pena.',haz:'Toma un archivo desordenado y aplica una mejora por commit.'},
+{id:2,l:'Java',t:'Head First Design Patterns, 2.ª ed.',p:672,a:'Eric Freeman y Elisabeth Robson, 2020',u:O+'-/9781492077992/',antes:'Clases en Python. Los ejemplos están en Java: no necesitas saberlo, léelos fijándote en qué clase usa a cuál.',para:'Reconocer patrones de diseño y los principios que los sostienen.',haz:'Reescribe en Python el patrón Strategy para poder cambiar de modelo o proveedor.'},
+{id:3,l:'Python',t:'Architecture Patterns with Python',p:301,a:'Harry Percival y Bob Gregory, 2020',u:O+'architecture-patterns-with/9781492052197',antes:'Pruebas, una API básica y SQL.',para:'Separar la lógica del negocio de la base de datos y los servicios externos.',haz:'Extrae un repositorio y una capa de servicio, y pruébalos sin base de datos.'},
+{id:4,t:'Fundamentals of Software Architecture, 2.ª ed.',p:546,a:'Mark Richards y Neal Ford, 2025',u:O+'fundamentals-of-software/9781098175504/',antes:'Haber construido una aplicación con API y base de datos.',para:'Atributos de calidad, estilos de arquitectura, negociación y liderazgo.',haz:'Elige tres atributos de calidad de tu proyecto y define cómo medirlos.'},
+{id:5,t:'The C4 Model',p:180,a:'Simon Brown, 2026',u:O+'the-c4-model/9798341660113/',antes:'Casi nada: basta un sistema que quieras explicar.',para:'Dibujar un sistema en niveles, según quién lo va a leer.',haz:'Haz los diagramas de contexto y de contenedores de tu proyecto.'},
+{id:6,t:'Communication Patterns',p:306,a:'Jacqui Read, 2023',u:O+'communication-patterns/9781098140533',antes:'Tener una decisión técnica que explicar.',para:'Escribir, presentar y defender una arquitectura ante distintos públicos.',haz:'Presenta una decisión en diez minutos a alguien que no sea técnico.'},
+{id:7,t:'Designing Machine Learning Systems',p:386,a:'Chip Huyen, 2022',u:O+'-/9781098107956/',antes:'Saber qué es entrenar y evaluar un modelo. Si no, lee primero los capítulos 1 y 2 de Hands-On Machine Learning, de Géron.',para:'Llevar modelos a producción: datos, despliegue, monitoreo y reentrenamiento.',haz:'Diseña cómo detectarías que un modelo en producción empeoró.'},
+{id:8,l:'Python',t:'AI Engineering',p:534,a:'Chip Huyen, edición 2025',u:O+'ai-engineering/9781098166298/',antes:'Haber usado la API de un modelo de lenguaje.',para:'Construir y evaluar aplicaciones con modelos fundacionales, RAG y agentes.',haz:'Arma un conjunto de preguntas para evaluar un sistema RAG.'},
+{id:9,l:'Terraform y Kubernetes',t:'Fundamentals of DevOps and Software Delivery',p:552,a:'Yevgeniy Brikman, 2025',u:O+'fundamentals-of-devops/9781098174583/',antes:'Git, Docker y nociones de nube.',para:'Infraestructura como código, CI/CD, redes y monitoreo.',haz:'Automatiza el despliegue de una API. Puedes leerlo por capítulos.'},
+{id:10,t:'Designing Data-Intensive Applications, 2.ª ed.',p:650,a:'Martin Kleppmann y Chris Riccomini, 2026',u:O+'designing-data-intensive-applications/9781098119058/',antes:'SQL, índices, transacciones y redes básicas.',para:'Elegir tecnologías de datos y entender qué se sacrifica con cada una.',haz:'Compara dos opciones de almacenamiento para un mismo caso y justifica una.'},
+{id:11,t:'Software Architecture: The Hard Parts',p:462,a:'Ford, Richards, Sadalage y Dehghani, 2021',u:O+'software-architecture-the/9781492086888',antes:'Fundamentals of Software Architecture, casi completo.',para:'Decidir cuándo dividir un sistema y cómo repartir sus datos.',haz:'Escribe a favor y en contra de separar un módulo de tu proyecto.'},
+{id:'linux',l:'Bash',t:'Efficient Linux at the Command Line',p:248,a:'Daniel J. Barrett, 2022',u:O+'-/9781098113391/',antes:'Comandos básicos: moverte entre carpetas y abrir archivos.',salta:'Te mueves en un servidor y combinas comandos con tuberías.',para:'Trabajar en servidores, revisar logs y automatizar tareas con la terminal.',haz:'Escribe un script que descargue datos, los limpie y guarde un registro.'},
+{id:'pandas',l:'Python',t:'Python for Data Analysis, 3.ª ed.',p:582,a:'Wes McKinney, 2022',u:O+'python-for-data/9781098104023',salta:'Limpias, unes y agrupas datos con pandas sin buscar cada paso.',antes:'Python básico.',para:'Preparar datos con pandas y NumPy, la entrada de cualquier modelo.',haz:'Limpia un conjunto de datos real y deja el proceso en funciones reutilizables.'},
+{id:'mate',l:'Python',t:'Essential Math for Data Science',p:352,a:'Thomas Nield, 2022',u:O+'-/9781098102920',salta:'Explicas gradiente, probabilidad condicional y valor p con tus palabras.',antes:'Python básico y álgebra escolar.',para:'Repasar cálculo, álgebra lineal, probabilidad y estadística aplicados a modelos.',haz:'Programa una regresión lineal con descenso de gradiente, sin librerías de ML.'},
+{id:'fluent',l:'Python',t:'Fluent Python, 2.ª ed.',p:1014,a:'Luciano Ramalho, 2022',u:O+'fluent-python/9781492056348/',antes:'Escribir Python a diario. No es un libro para empezar.',para:'Escribir Python como un ingeniero: tipos, iteradores, concurrencia y clases bien hechas.',haz:'Reescribe un proceso lento con generadores y compara la memoria que usa. Léelo por partes.'},
+{id:'geron',l:'Python',t:'Hands-On Machine Learning with Scikit-Learn and PyTorch',p:878,a:'Aurélien Géron, 2025',u:O+'-/9798341607972',antes:'Python, pandas y las bases de matemáticas.',para:'Entrenar y evaluar modelos, desde regresión hasta transformers. Es el libro central de modelado.',haz:'Haz un proyecto completo: datos, modelo base, mejora y evaluación honesta.'},
+{id:'mldp',l:'Python',t:'Machine Learning Design Patterns',p:405,a:'Lakshmanan, Robinson y Munn, 2020',u:O+'-/9781098115777/',antes:'Haber entrenado varios modelos.',para:'Conocer soluciones a problemas repetidos de ML, como desbalance, fugas y reproducibilidad. Algunos ejemplos usan herramientas de 2020.',haz:'Identifica tres patrones que ya usas y uno que le falta a tu proyecto.'},
+{id:'docker',l:'Docker',t:'Docker: Up & Running, 3.ª ed.',p:418,a:'Sean P. Kane y Karl Matthias, 2023',u:O+'-/9781098131814/',salta:'Construyes imágenes pequeñas y las publicas en un registro.',antes:'Comandos básicos de Linux.',para:'Empaquetar una aplicación o un modelo para que corra igual en cualquier lado.',haz:'Mete tu API en una imagen y reduce su tamaño a la mitad.'},
+{id:'reliable',t:'Reliable Machine Learning',p:408,a:'Cathy Chen y otros, 2022',u:O+'-/9781098106218/',antes:'Tener o haber visto un modelo en producción.',para:'Monitorear modelos, responder a incidentes y organizar al equipo que los mantiene.',haz:'Escribe el plan de respuesta para un modelo que empieza a fallar.'},
+{id:'spark',l:'Python, Scala y SQL',t:'Learning Spark, 2.ª ed.',p:397,a:'Damji, Wenig, Das y Lee, 2020',u:O+'-/9781492050032/',antes:'SQL y pandas. Cubre Spark 3.0, así que revisa la documentación actual.',para:'Procesar datos que no caben en una sola máquina.',haz:'Pasa un proceso de pandas a Spark y revisa su plan de ejecución.'},
+{id:'go',l:'Go',t:'Learning Go, 2.ª ed.',p:494,a:'Jon Bodner, 2024',u:O+'-/9781098139285',antes:'Dominar un primer lenguaje.',para:'Escribir servicios rápidos y entender herramientas hechas en Go, como Docker y Kubernetes. Es opcional: da ventaja en equipos de plataforma.',haz:'Crea un servicio pequeño que reciba solicitudes y consulte a tu modelo.'},
+{id:'js',l:'JavaScript',t:'Head First JavaScript Programming, 2.ª ed.',p:662,a:'Eric Freeman y Elisabeth Robson, 2024',u:O+'-/9781098147938/',salta:'Haces una página interactiva con JavaScript.',antes:'HTML y CSS básicos.',para:'Crear la interfaz con la que la gente usará tu aplicación de IA.',haz:'Haz una página de chat que envíe un mensaje a tu API y muestre la respuesta.'},
+{id:'ts',l:'TypeScript',t:'Learning TypeScript',p:320,a:'Josh Goldberg, 2022',u:O+'-/9781098110321',antes:'JavaScript básico.',para:'Agregar tipos a JavaScript. Es el lenguaje habitual de los productos web con IA.',haz:'Pasa tu página de chat a TypeScript y define el tipo de cada mensaje.'},
+{id:'llm',l:'Python',t:'Hands-On Large Language Models',p:428,a:'Jay Alammar y Maarten Grootendorst, 2024',u:O+'hands-on-large/9781098150952/',antes:'Python. No necesitas haber entrenado modelos.',para:'Entender tokens, embeddings, transformers y búsqueda semántica, con muchas ilustraciones.',haz:'Construye un buscador semántico sobre tus propios documentos.'},
+{id:'prompt',l:'Python',t:'Prompt Engineering for LLMs',p:282,a:'John Berryman y Albert Ziegler, 2024',u:O+'-/9781098156145',antes:'Saber a grandes rasgos cómo funciona un modelo de lenguaje.',para:'Diseñar instrucciones y elegir qué contexto darle al modelo.',haz:'Compara dos versiones de una instrucción con los mismos veinte casos.'},
+{id:'langchain',l:'Python y JavaScript',t:'Learning LangChain',p:296,a:'Mayo Oshin y Nuno Campos, 2025',u:O+'-/9781098167271/',antes:'Python o JavaScript y haber usado la API de un modelo.',para:'Armar RAG y agentes con LangChain y LangGraph. Cambian rápido: contrasta con la documentación.',haz:'Crea un asistente que responda con citas de tus documentos.'},
+{id:'genai',l:'Python',t:'Building Generative AI Services with FastAPI',p:530,a:'Alireza Parandeh, 2025',u:O+'-/9781098160296/',antes:'FastAPI y Docker.',para:'Servir IA en producción: respuestas en vivo, autenticación, caché y límites de uso.',haz:'Agrega respuestas en vivo y límite de uso a tu asistente.'},
+{id:'agentes',l:'Python',t:'Building Applications with AI Agents',p:354,a:'Michael Albada, 2025',u:O+'-/9781098176495/',antes:'Haber construido un RAG o usado herramientas con un modelo.',para:'Diseñar agentes, sus herramientas y su coordinación.',haz:'Haz un agente con dos herramientas y pídele confirmación antes de actuar.'},
+{id:'evals',l:'Python',t:'Evals for AI Engineers',p:240,a:'Shreya Shankar y Hamel Husain, 2026',u:O+'-/9798341660717/',antes:'Tener una aplicación con LLM que evaluar.',para:'Medir si tu aplicación funciona: análisis de errores, pruebas y monitoreo.',haz:'Revisa cincuenta respuestas reales y clasifica sus fallas.'},
+{id:'seg',t:"The Developer's Playbook for LLM Security",p:200,a:'Steve Wilson, 2024',u:O+'-/9781098162191/',antes:'Conocer cómo se arma una aplicación con LLM.',para:'Prevenir inyección de instrucciones, fugas de datos y otros riesgos de los LLM.',haz:'Intenta que tu propio asistente ignore sus reglas y corrige lo que encuentres.'}];
+const ROLES={
+ ml:{n:'Machine Learning Engineer',i:'Lleva modelos a producción y los mantiene funcionando. Pesa tanto la ingeniería de software como el modelado.',
+  et:['Base desde cero','Programación y matemáticas','Modelos','Producción','Escala'],
+  r:[['think','A','B','lpg','linux','C'],['pandas','mate','stats','fluent'],['geron','mldp'],['D','E','docker',7,'reliable'],['spark',10,'go']],
+  nota:'La ruta parte de cero: los libros con letra son la base. No esperes a terminarlos todos para practicar. Los tres centrales son el de Géron, Designing Machine Learning Systems y Designing Data-Intensive Applications. Go es opcional.'},
+ ai:{n:'AI Engineer',i:'Construye productos con modelos ya entrenados: RAG, agentes y evaluación. Pesa más la ingeniería de aplicaciones que entrenar modelos.',
+  et:['Base desde cero','Construir aplicaciones','Entender los modelos','RAG, servicios y agentes','Evaluar y proteger'],
+  r:[['think','A','B','lpg','linux','C'],['D','docker','html','js','ts'],['mate','llm','prompt',8],['langchain','genai','agentes'],['evals','seg']],
+  nota:'La ruta parte de cero: los libros con letra son la base. Los tres centrales son AI Engineering, Hands-On Large Language Models y Evals for AI Engineers. HTML, JavaScript y TypeScript sirven para crear la interfaz.'},
+ arq:{n:'Arquitecto de software',i:'Decide cómo se organiza un sistema y explica por qué. La ruta empieza por aprender a programar.',
+  et:['Base desde cero','Mejorar tu código','Pensar como arquitecto','Especialidad en IA','Profundizar'],
+  r:[['think','A','B','lpg'],[1,2],['C','D','E'],[3],[4,5,6],[7,8],[9,10,11]],c:[0,1,0,1,2,3,4],
+  nota:'La ruta parte de cero: los libros con letra son la base. Los tres últimos funcionan bien como consulta, por capítulos.',
+  alt:{n:'Primero IA (entrevistas)',r:[[8,7],[4],['think','A','B','lpg'],[1,2],['C','D','E'],[3],[5,6],[9,10,11]],c:[3,2,0,1,0,1,2,4],nota:'Este recorrido sí supone que ya programas. Si tienes entrevistas pronto, empieza por los libros de IA y el de fundamentos. Después retoma el resto en su orden.'}}};
+const TRAS={A:['think'],linux:['lpg'],D:['A'],E:['A','B'],1:['A','B'],2:['A'],3:['C','D','E'],4:['C','D'],7:['geron'],8:['A','llm'],9:['B','lpg','docker'],10:['C'],11:[4],pandas:['A'],mate:['A'],stats:['pandas'],fluent:['A'],geron:['pandas','mate'],mldp:['geron'],docker:['lpg'],reliable:[7],spark:['C','pandas'],go:['A'],js:['html'],ts:['js'],llm:['A'],prompt:['llm'],langchain:['A','llm'],genai:['D','docker'],agentes:['langchain'],evals:['langchain'],seg:['langchain']};
+const PRONTO=['Data Engineer','Data Scientist','Data Analyst','MLOps Engineer'];
+const $=s=>document.querySelector(s), mapa=$('#mapa'), svg=$('#mapa svg'), ol=$('#mapa ol'), dlg=$('#ficha');
+const libro=id=>LIBROS.find(b=>b.id===id);
+let leidos=new Set(), rol='ml', alt=false, actual=null;
+try{leidos=new Set(JSON.parse(localStorage.getItem('ruta-arq-leidos')||'[]'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem('ruta-arq-leidos',JSON.stringify([...leidos]))}catch(e){}};
+const color=b=>`var(--e${b.e})`;
+function secuencia(R,otra){
+  const v=otra&&R.alt||R, c=v.c||v.r.map((_,i)=>i);
+  return v.r.flatMap((g,i)=>g.map(id=>({...libro(id),e:c[i]})));
+}
+function pintarRol(){
+  const R=ROLES[rol];
+  $('#menu').innerHTML=Object.entries(ROLES).map(([k,x])=>{
+    const q=secuencia(x); return `<li><a href="#${k}"${k===rol?' aria-current="page"':''}>${x.n}<small>${q.filter(b=>leidos.has(b.id)).length} de ${q.length} libros</small></a></li>`;
+  }).join('')+PRONTO.map(n=>`<li><span class="pronto">${n}<small>Próximamente</small></span></li>`).join('');
+  $('#r-nom').textContent=R.n; $('#r-intro').textContent=R.i; document.title=`${R.n}: ruta de lectura`;
+  const ls=[...new Set(secuencia(R).flatMap(b=>(b.l||'').split(/, | y /)).filter(Boolean))];
+  $('#leng').innerHTML=`<b>Lenguajes y herramientas:</b> ${ls.join(', ')}`;
+  $('#claves').innerHTML=R.et.map((t,i)=>`<li style="--c:var(--e${i})"><i></i>${t}</li>`).join('');
+  $('#alt').hidden=!R.alt; if(R.alt) $('#alt-nom').textContent=R.alt.n;
+  document.querySelectorAll('[name=ruta]').forEach(x=>x.checked=(x.value==='1')===alt);
+  dibujar();
+}
+function dibujar(){
+  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, orden=secuencia(ROLES[rol],alt), n=orden.length;
+  const alto=vert?92:196, top=vert?52:56, cw=W/cols, pos=[];
+  mapa.classList.toggle('vert',vert);
+  mapa.style.height=(vert?top+alto*(n-1)+52:top+alto*(Math.ceil(n/cols)-1)+146)+'px';
+  ol.innerHTML='';
+  let num=0, let_=0;
+  orden.forEach((b,i)=>{
+    const et=b.e?++num:'ABCDEFGH'[let_++];
+    const f=Math.floor(i/cols), c=i%cols, k=f%2?cols-1-c:c;
+    const x=vert?43:cw*(k+.5), y=top+f*alto; pos.push([x,y,f]);
+    const li=document.createElement('li'), bt=document.createElement('button');
+    bt.className='est'+(leidos.has(b.id)?' leido':''); bt.dataset.id=b.id;
+    bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-60,210)}px`;
+    bt.innerHTML=`<span class="punto">${leidos.has(b.id)?'✓':et}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.l?b.l+' · ':''}${b.p} págs.</span></span>`;
+    bt.setAttribute('aria-label',`${et}. ${b.t}${b.e?'':', base'}${leidos.has(b.id)?', completado':''}`);
+    bt.onclick=()=>abrir(b); li.append(bt); ol.append(li);
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${mapa.clientHeight}`);
+  svg.innerHTML=pos.slice(1).map((p,i)=>{
+    const q=pos[i]; let d=`M${q[0]} ${q[1]}L${p[0]} ${p[1]}`;
+    if(!vert&&p[2]!==q[2]){ // vuelta por el borde hacia la fila siguiente
+      const der=q[2]%2===0, b=der?W-14:14, r=18, s=der?-1:1;
+      d=`M${q[0]} ${q[1]}H${b+s*r}Q${b} ${q[1]} ${b} ${q[1]+r}V${p[1]-r}Q${b} ${p[1]} ${b+s*r} ${p[1]}H${p[0]}`;
+    }
+    return `<path d="${d}" fill="none" style="stroke:${color(orden[i+1])}" stroke-width="10"/>`;
+  }).join('');
+  const h=orden.filter(b=>leidos.has(b.id)).length;
+  $('#cuenta').textContent=`${h} de ${n} libros completados`; $('#prog').max=n; $('#prog').value=h; $('#nota').textContent=(alt&&ROLES[rol].alt||ROLES[rol]).nota;
+}
+function abrir(b){
+  actual=b; dlg.style.setProperty('--c',color(b));
+  $('#f-tit').textContent=b.t; $('#f-autor').textContent=`${b.a} · ${b.p} páginas${b.l?' · '+b.l:''}`;
+  const q=secuencia(ROLES[rol],alt).map(x=>x.id), previos=(TRAS[b.id]||[]).filter(x=>q.includes(x)&&q.indexOf(x)<q.indexOf(b.id));
+  $('#f-cuerpo').innerHTML=`<h3>Qué necesitas antes</h3><p>${b.antes}</p>`
+    +(previos.length?`<h3>Lee primero</h3><ul>${previos.map(x=>`<li>${libro(x).t}${leidos.has(x)?' (completado)':''}</li>`).join('')}</ul>`:'')
+    +`<h3>Para qué sirve</h3><p>${b.para}</p><h3>Qué practicar</h3><p>${b.haz}</p>`
+    +(b.salta?`<h3>Pasa al siguiente cuando…</h3><p>${b.salta}</p>`:'');
+  $('#f-leido').textContent=leidos.has(b.id)?'Quitar marca':'Marcar como completado';
+  $('#f-link').href=b.u;
+  dlg.showModal();
+}
+$('#f-leido').onclick=()=>{leidos.has(actual.id)?leidos.delete(actual.id):leidos.add(actual.id);guardar();pintarRol();dlg.close()};
+$('#f-cerrar').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onclose=()=>{const b=actual&&ol.querySelector(`[data-id="${actual.id}"]`);if(b)b.focus()};
+document.querySelectorAll('[name=ruta]').forEach(r=>r.onchange=()=>{alt=r.value==='1';dibujar()});
+let ancho=0; new ResizeObserver(()=>{if(mapa.clientWidth!==ancho){ancho=mapa.clientWidth;dibujar()}}).observe(mapa);
+function ir(){const h=location.hash.slice(1); rol=ROLES[h]?h:'ml'; alt=false; pintarRol()}
+addEventListener('hashchange',ir); ir();
+</script>
+</body>
+</html>
