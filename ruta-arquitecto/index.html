@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de lectura: arquitecto de software</title>
+<meta name="description" content="Mapa de 11 libros de O'Reilly, en orden, para pasar de desarrollador a arquitecto de software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='white' stroke='%23c8102e' stroke-width='7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f3f6f8; --panel:#ffffff; --tinta:#14212b; --suave:#50616e; --borde:#cbd5dc;
+  --e0:#50616e; --e1:#c8102e; --e2:#0b64a8; --e3:#0a7a4b; --e4:#7a3fa0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --fondo:#101a22; --panel:#1a2731; --tinta:#eaf0f4; --suave:#a5b5c1; --borde:#364754;
+  --e0:#a5b5c1; --e1:#ff6b78; --e2:#5fb2f2; --e3:#4fc890; --e4:#c795ea;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.55 Overpass,"Segoe UI",sans-serif}
+.marco{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 .75rem;max-width:18ch;text-wrap:balance}
+.intro{margin:0;max-width:60ch;color:var(--suave)}
+.barra{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:2rem 0 1rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+legend{float:left;width:100%;font-weight:600;margin-bottom:.4rem;padding:0}
+.op{position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:block;padding:.6rem 1rem;border:2px solid var(--borde);border-radius:6px;background:var(--panel);font-weight:600}
+.op input:checked+span{border-color:var(--tinta);background:var(--tinta);color:var(--fondo)}
+.op input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:3px}
+.avance{min-width:210px}
+.avance p{margin:0 0 .35rem;font-weight:600}
+progress{width:100%;height:10px;accent-color:var(--e3);display:block}
+.claves{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;list-style:none;margin:0 0 1rem;padding:0;font-size:.95rem}
+.claves li{display:flex;align-items:center;gap:.5rem}
+.claves i{width:26px;height:8px;border-radius:4px;background:var(--c)}
+#mapa{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:10px}
+#mapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mapa ol{list-style:none;margin:0;padding:0}
+.est{position:absolute;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:8px;transform:translateX(-50%)}
+.punto{width:46px;height:46px;flex:none;border-radius:50%;border:6px solid var(--c);background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:1.05rem;line-height:1;padding-top:.12em}
+.est.leido .punto{background:var(--c);color:var(--panel)}
+.est:hover .tit{text-decoration:underline;text-underline-offset:3px}
+.tit{font-weight:600;line-height:1.25;margin-top:.6rem}
+.meta{color:var(--suave);font-size:.875rem;margin-top:.15rem}
+.vert .est{flex-direction:row;text-align:left;transform:none;gap:1rem;align-items:center}
+.vert .tit{margin:0}
+.nota{color:var(--suave);margin:1rem 0 0;max-width:70ch}
+dialog{border:1px solid var(--borde);border-top:8px solid var(--c);border-radius:10px;background:var(--panel);color:var(--tinta);width:min(560px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:1.5rem;overflow:auto}
+dialog::backdrop{background:rgb(8 16 22/.6)}
+dialog h2{margin:0;font-size:1.5rem;line-height:1.2;text-wrap:balance}
+dialog h3{margin:1.1rem 0 .2rem;font-size:1rem}
+dialog p{margin:0}
+dialog ul{margin:.2rem 0 0;padding-left:1.2rem}
+.autor{color:var(--suave);margin-top:.3rem!important}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.acciones>*{font:inherit;font-weight:600;border-radius:6px;padding:.6rem 1rem;border:2px solid var(--borde);background:none;color:inherit;text-decoration:none;cursor:pointer}
+.acciones .principal{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--borde);color:var(--suave);font-size:.95rem}
+footer p{margin:0;max-width:75ch}
+footer a{color:var(--e2)}
+</style>
+</head>
+<body>
+<div class="marco">
+  <header>
+    <h1>De desarrollador a arquitecto de software</h1>
+    <p class="intro">Once libros de O'Reilly en el orden en que conviene leerlos. Toca una estación para ver qué saber antes, para qué sirve y qué practicar.</p>
+  </header>
+
+  <div class="barra">
+    <fieldset>
+      <legend>Elige tu recorrido</legend>
+      <label class="op"><input type="radio" name="ruta" value="completa" checked><span>Ruta completa</span></label>
+      <label class="op"><input type="radio" name="ruta" value="expres"><span>Primero IA (entrevistas)</span></label>
+    </fieldset>
+    <div class="avance"><p id="cuenta" aria-live="polite"></p><progress id="prog" max="11" value="0" aria-label="Libros leídos"></progress></div>
+  </div>
+
+  <ul class="claves">
+    <li style="--c:var(--e1)"><i></i>Mejorar tu código</li>
+    <li style="--c:var(--e2)"><i></i>Pensar como arquitecto</li>
+    <li style="--c:var(--e3)"><i></i>Especialidad en IA</li>
+    <li style="--c:var(--e4)"><i></i>Profundizar</li>
+  </ul>
+
+  <main id="mapa"><svg aria-hidden="true"></svg><ol></ol></main>
+  <p class="nota" id="nota"></p>
+
+  <footer><p>Las etapas parten de la <a href="https://www.youtube.com/watch?v=4La3bojn-W8">ruta de aprendizaje de Manuel Zapata</a>. La selección y el orden de los libros son una propuesta propia, no del video. Tu avance se guarda solo en este navegador.</p></footer>
+</div>
+
+<dialog id="ficha" aria-labelledby="f-tit">
+  <h2 id="f-tit"></h2><p class="autor" id="f-autor"></p>
+  <div id="f-cuerpo"></div>
+  <div class="acciones"><button class="principal" id="f-leido"></button><a id="f-link" target="_blank" rel="noopener">Ver en O'Reilly</a><button id="f-cerrar">Cerrar</button></div>
+</dialog>
+
+<script>
+const O='https://www.oreilly.com/library/view/';
+const L=[
+{id:0,e:0,t:'Base mínima',m:'Antes de subir',a:'Lo que conviene manejar antes o en paralelo',bases:[
+ 'Python orientado a objetos: clases, composición, Protocol y dataclasses',
+ 'Pruebas con pytest, incluida la simulación de una dependencia externa',
+ 'Una API con FastAPI: rutas, validación, errores y capas',
+ 'Bases de datos: modelado, índices y transacciones',
+ 'Redes: HTTP, latencia, caché y colas',
+ 'Git, Docker, CI/CD y un despliegue en la nube']},
+{id:1,e:1,t:'Tidy First?',p:124,a:'Kent Beck, 2023',u:O+'tidy-first/9781098151232',antes:'Leer código sencillo y hacer commits pequeños en Git. No necesitas otro libro.',para:'Ordenar código en pasos pequeños y decidir cuándo vale la pena.',haz:'Toma un archivo desordenado y aplica una mejora por commit.'},
+{id:2,e:1,t:'Head First Design Patterns, 2.ª ed.',p:672,a:'Eric Freeman y Elisabeth Robson, 2020',u:O+'-/9781492077992/',antes:'Clases, interfaces y composición. Los ejemplos están en Java.',para:'Reconocer patrones de diseño y los principios que los sostienen.',haz:'Reescribe en Python el patrón Strategy para poder cambiar de modelo o proveedor.'},
+{id:3,e:1,t:'Architecture Patterns with Python',p:301,a:'Harry Percival y Bob Gregory, 2020',u:O+'architecture-patterns-with/9781492052197',antes:'Pruebas con pytest, una API básica y SQL.',para:'Separar la lógica del negocio de la base de datos y los servicios externos.',haz:'Extrae un repositorio y una capa de servicio, y pruébalos sin base de datos.'},
+{id:4,e:2,t:'Fundamentals of Software Architecture, 2.ª ed.',p:546,a:'Mark Richards y Neal Ford, 2025',u:O+'fundamentals-of-software/9781098175504/',antes:'Haber construido una aplicación con API y base de datos.',para:'Atributos de calidad, estilos de arquitectura, negociación y liderazgo.',haz:'Elige tres atributos de calidad de tu proyecto y define cómo medirlos.'},
+{id:5,e:2,t:'The C4 Model',p:180,a:'Simon Brown, 2026',u:O+'the-c4-model/9798341660113/',antes:'Casi nada: basta un sistema que quieras explicar.',para:'Dibujar un sistema en niveles, según quién lo va a leer.',haz:'Haz los diagramas de contexto y de contenedores de tu proyecto.'},
+{id:6,e:2,t:'Communication Patterns',p:306,a:'Jacqui Read, 2023',u:O+'communication-patterns/9781098140533',antes:'Tener una decisión técnica que explicar.',para:'Escribir, presentar y defender una arquitectura ante distintos públicos.',haz:'Presenta una decisión en diez minutos a alguien que no sea técnico.'},
+{id:7,e:3,t:'Designing Machine Learning Systems',p:386,a:'Chip Huyen, 2022',u:O+'-/9781098107956/',antes:'Haber entrenado y evaluado un modelo.',para:'Llevar modelos a producción: datos, despliegue, monitoreo y reentrenamiento.',haz:'Diseña cómo detectarías que un modelo en producción empeoró.'},
+{id:8,e:3,t:'AI Engineering',p:534,a:'Chip Huyen, edición 2025',u:O+'ai-engineering/9781098166298/',antes:'Haber usado la API de un modelo de lenguaje.',para:'Construir y evaluar aplicaciones con modelos fundacionales, RAG y agentes.',haz:'Arma un conjunto de preguntas para evaluar un sistema RAG.'},
+{id:9,e:4,t:'Fundamentals of DevOps and Software Delivery',p:552,a:'Yevgeniy Brikman, 2025',u:O+'fundamentals-of-devops/9781098174583/',antes:'Git, Docker y nociones de nube.',para:'Infraestructura como código, CI/CD, redes y monitoreo.',haz:'Automatiza el despliegue de una API. Puedes leerlo por capítulos.'},
+{id:10,e:4,t:'Designing Data-Intensive Applications, 2.ª ed.',p:650,a:'Martin Kleppmann y Chris Riccomini, 2026',u:O+'designing-data-intensive-applications/9781098119058/',antes:'SQL, índices, transacciones y redes básicas.',para:'Elegir tecnologías de datos y entender qué se sacrifica con cada una.',haz:'Compara dos opciones de almacenamiento para un mismo caso y justifica una.'},
+{id:11,e:4,t:'Software Architecture: The Hard Parts',p:462,a:'Ford, Richards, Sadalage y Dehghani, 2021',u:O+'software-architecture-the/9781492086888',antes:'Fundamentals of Software Architecture, casi completo.',para:'Decidir cuándo dividir un sistema y cómo repartir sus datos.',haz:'Escribe a favor y en contra de separar un módulo de tu proyecto.'}];
+const RUTAS={completa:[0,1,2,3,4,5,6,7,8,9,10,11],expres:[0,8,7,4,1,2,3,5,6,9,10,11]};
+const NOTAS={completa:'No hace falta leerlos todos de corrido: del 9 al 11 funcionan bien como consulta, por capítulos.',
+ expres:'Si tienes entrevistas pronto, empieza por los libros de IA y el de fundamentos. Después retoma el resto en su orden.'};
+const $=s=>document.querySelector(s), mapa=$('#mapa'), svg=$('#mapa svg'), ol=$('#mapa ol'), dlg=$('#ficha');
+let leidos=new Set(), ruta='completa', actual=null;
+try{leidos=new Set(JSON.parse(localStorage.getItem('ruta-arq-leidos')||'[]'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem('ruta-arq-leidos',JSON.stringify([...leidos]))}catch(e){}};
+const color=b=>`var(--e${b.e})`;
+
+function dibujar(){
+  const W=mapa.clientWidth, vert=W<620, cols=vert?1:W<900?3:4, orden=RUTAS[ruta].map(i=>L[i]);
+  const alto=vert?92:196, top=vert?52:56, cw=W/cols, pos=[];
+  mapa.classList.toggle('vert',vert);
+  mapa.style.height=(vert?top+alto*11+52:top+alto*(12/cols-1)+146)+'px';
+  ol.innerHTML='';
+  orden.forEach((b,i)=>{
+    const f=Math.floor(i/cols), c=i%cols, k=f%2?cols-1-c:c;
+    const x=vert?43:cw*(k+.5), y=top+f*alto; pos.push([x,y,f]);
+    const li=document.createElement('li'), bt=document.createElement('button');
+    bt.className='est'+(leidos.has(b.id)?' leido':''); bt.dataset.id=b.id;
+    bt.style.cssText=`--c:${color(b)};left:${vert?20:x}px;top:${y-23}px;width:${vert?W-36:Math.min(cw-28,210)}px`;
+    bt.innerHTML=`<span class="punto">${b.id?(leidos.has(b.id)?'✓':i):'0'}</span><span><span class="tit" style="display:block">${b.t}</span><span class="meta">${b.m||b.p+' páginas'}</span></span>`;
+    bt.setAttribute('aria-label',b.id?`${i}. ${b.t}${leidos.has(b.id)?', leído':''}`:b.t);
+    bt.onclick=()=>abrir(b); li.append(bt); ol.append(li);
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${mapa.clientHeight}`);
+  svg.innerHTML=pos.slice(1).map((p,i)=>{
+    const q=pos[i]; let d=`M${q[0]} ${q[1]}L${p[0]} ${p[1]}`;
+    if(!vert&&p[2]!==q[2]){ // vuelta por el borde hacia la fila siguiente
+      const der=q[2]%2===0, b=der?W-14:14, r=18, s=der?-1:1;
+      d=`M${q[0]} ${q[1]}H${b+s*r}Q${b} ${q[1]} ${b} ${q[1]+r}V${p[1]-r}Q${b} ${p[1]} ${b+s*r} ${p[1]}H${p[0]}`;
+    }
+    return `<path d="${d}" fill="none" style="stroke:${color(orden[i+1])}" stroke-width="10"/>`;
+  }).join('');
+  $('#cuenta').textContent=`${leidos.size} de 11 libros leídos`; $('#prog').value=leidos.size; $('#nota').textContent=NOTAS[ruta];
+}
+function abrir(b){
+  actual=b; dlg.style.setProperty('--c',color(b));
+  $('#f-tit').textContent=b.t; $('#f-autor').textContent=b.a+(b.p?` · ${b.p} páginas`:'');
+  $('#f-cuerpo').innerHTML=b.bases?`<ul style="margin-top:1rem">${b.bases.map(x=>`<li>${x}</li>`).join('')}</ul>`
+    :`<h3>Qué saber antes</h3><p>${b.antes}</p><h3>Para qué sirve</h3><p>${b.para}</p><h3>Qué practicar</h3><p>${b.haz}</p>`;
+  $('#f-leido').hidden=$('#f-link').hidden=!b.id;
+  $('#f-leido').style.display=$('#f-link').style.display=b.id?'':'none';
+  $('#f-leido').textContent=leidos.has(b.id)?'Quitar de leídos':'Marcar como leído';
+  if(b.u) $('#f-link').href=b.u;
+  dlg.showModal();
+}
+$('#f-leido').onclick=()=>{leidos.has(actual.id)?leidos.delete(actual.id):leidos.add(actual.id);guardar();dibujar();dlg.close()};
+$('#f-cerrar').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onclose=()=>{const b=actual&&ol.querySelector(`[data-id="${actual.id}"]`);if(b)b.focus()};
+document.querySelectorAll('[name=ruta]').forEach(r=>r.onchange=()=>{ruta=r.value;dibujar()});
+let ancho=0; new ResizeObserver(()=>{if(mapa.clientWidth!==ancho){ancho=mapa.clientWidth;dibujar()}}).observe(mapa);
+dibujar();
+</script>
+</body>
+</html>
