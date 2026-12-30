@@ -48,6 +48,7 @@ code,pre,#codigo,#expr{font-family:"Overpass Mono",Consolas,monospace!important;
 p code,.meta code{background:var(--borde);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
 pre{background:var(--panel);border:1px solid var(--borde);border-radius:6px;padding:.75rem;overflow-x:auto;line-height:1.5;margin:.6rem 0}
 details{border-top:1px solid var(--borde);padding:.3rem 0}summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+#enun h3{font-size:1.05rem;margin:1rem 0 .3rem}#enun details p{margin:.3rem 0}#enun .pasos{list-style:decimal;padding-left:1.4rem;margin:.2rem 0 .8rem}.pasos li{margin:.35rem 0}
 .der{padding:1rem 1.25rem 2rem;background:var(--fondo)}
 .edcab{display:flex;justify-content:space-between;align-items:center;font-weight:600}
 #codigo{width:100%;height:340px;background:var(--panel);color:var(--tinta);border:1px solid var(--borde);border-radius:6px;padding:.75rem;font-size:16px}
@@ -58,9 +59,26 @@ details{border-top:1px solid var(--borde);padding:.3rem 0}summary{cursor:pointer
 .der .acciones{margin:.8rem 0}#motor{color:var(--suave)}
 #propia label{font-weight:600}#propia div{display:flex;gap:.5rem;align-items:stretch}#propia input{flex:1;margin:0}
 #res{margin-top:1.2rem}#res h2{font-size:1.25rem;margin:0 0 .6rem}.ok{color:var(--verde)}.mal{color:var(--rojo)}
-.caso{background:var(--panel);border:1px solid var(--borde);border-radius:6px;padding:.7rem .9rem;margin-bottom:.6rem}
-.caso dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .8rem;margin:.4rem 0 0}.caso dt{color:var(--suave)}.caso dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Overpass Mono",monospace;font-size:.95rem}
-.caso code{overflow-wrap:anywhere}
+.caso{--c:var(--borde);display:flex;gap:.7rem;background:color-mix(in srgb,var(--c) 11%,var(--panel));border:1px solid var(--c);border-radius:6px;padding:.6rem .8rem;margin-bottom:.5rem}
+.caso.ok{--c:var(--verde);color:inherit}.caso.mal{--c:var(--rojo);color:inherit}
+.caso>div{flex:1}.caso p{margin:0}.caso.ok p strong{color:var(--verde)}.caso.mal p strong{color:var(--rojo)}
+.caso p code{background:none;padding:0}
+.ico{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--panel);font-weight:800;line-height:1}
+.caso dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem .8rem;margin:.5rem 0 0}.caso dt{color:var(--suave)}.caso dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Overpass Mono",monospace;font-size:.95rem}.caso dd.txt{font-family:inherit;font-size:1rem}
+#extra p{margin:0 0 .8rem;max-width:70ch}#extra button{margin-bottom:.8rem}#res.viejo{opacity:.55}#propia{margin-top:1.4rem}#resp{margin-top:.8rem}
+.der .chk{display:flex;gap:.5rem;align-items:center;min-height:44px}
+.lin-mal{background:color-mix(in srgb,var(--rojo) 20%,var(--panel))}.num-mal .CodeMirror-linenumber{color:var(--rojo);font-weight:600}
+.nota-mal{background:var(--rojo);color:var(--sobre);padding:.3rem .8rem;font:600 .95rem/1.4 Overpass,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){.caso dl{grid-template-columns:minmax(0,1fr)}.caso dd{margin-bottom:.3rem}}
+.tabs{display:flex;gap:1.5rem;border-bottom:1px solid var(--borde);margin:-1rem 0 2rem}
+.tabs a{padding:.7rem 0 .5rem;font-weight:600;text-decoration:none;color:var(--suave);border-bottom:4px solid transparent}
+.tabs a[aria-current]{color:var(--tinta);border-color:var(--azul)}.tabs a:hover{color:var(--tinta)}
+#glosario .filtros{margin:1.5rem 0 .8rem}#gcuenta{color:var(--suave);margin:0 0 .6rem}
+#terminos{margin:0;background:var(--panel);border:1px solid var(--borde);border-radius:10px;overflow:hidden}
+#terminos>div{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.1fr);gap:.4rem 1.5rem;padding:1rem 1.25rem}#terminos>div+div{border-top:1px solid var(--borde)}
+#terminos dt{font-weight:800;font-size:1.15rem;line-height:1.25}#terminos dt span{display:block;color:var(--azul);font-weight:600}#terminos dt a{display:inline-block;font-weight:400;font-size:.875rem;margin-top:.4rem}
+#terminos dd{margin:0}#terminos p{margin:0 0 .4rem}#terminos p[lang=en]{color:var(--suave)}#terminos pre{margin:0;background:var(--fondo)}
+@media(max-width:860px){#terminos>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.mesa,.cuerpo{grid-template-columns:minmax(0,1fr)}#enun{border-right:0;border-bottom:1px solid var(--borde)}
 nav ol{display:flex;overflow-x:auto}nav li{flex:0 0 200px;border-right:1px solid var(--borde)}nav button{height:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

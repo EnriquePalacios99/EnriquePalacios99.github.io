@@ -1,0 +1,257 @@
+{
+ "arit": {
+  "t": "Operadores aritméticos (arithmetic operators)",
+  "d": "`+`, `-`, `*` y `/` funcionan como en matemáticas y `**` es la potencia. Primero se calculan los paréntesis, luego `**`, después `*` y `/`, y al final `+` y `-`. La división `/` siempre da un decimal.",
+  "ej": ">>> 2 + 3 * 4\n14\n>>> (2 + 3) * 4\n20\n>>> 10 / 5\n2.0"
+ },
+ "divmod": {
+  "t": "División entera y módulo (floor division, modulo)",
+  "d": "`//` dice cuántas veces cabe un número en otro y `%` cuánto sobra. Con ellos separas unidades, repartes en grupos o das vueltas en un ciclo, como las horas de un reloj.",
+  "ej": ">>> 17 // 5, 17 % 5\n(3, 2)\n>>> 1234 % 100\n34"
+ },
+ "tipos": {
+  "t": "Valores y tipos (types)",
+  "d": "Todo valor tiene un tipo: `int`, `float`, `str`, `bool`… `type()` te dice cuál es, y `int()`, `float()` y `str()` convierten entre ellos.",
+  "ej": ">>> type(\"5\") == str\nTrue\n>>> int(\"5\") + 1\n6"
+ },
+ "math": {
+  "t": "Importar módulos (import)",
+  "d": "`import math` carga funciones y constantes ya hechas. Se usan con un punto: `math.pi`, `math.sqrt`.",
+  "ej": ">>> import math\n>>> round(math.pi, 2)\n3.14"
+ },
+ "ret": {
+  "t": "return frente a print",
+  "d": "`return` entrega un valor a quien llamó a la función. `print` solo lo muestra en pantalla. Una función sin `return` devuelve `None`.",
+  "ej": ">>> def suma(a, b):\n...     return a + b\n>>> suma(2, 3) * 10\n50"
+ },
+ "print": {
+  "t": "Imprimir y repetir texto (print)",
+  "d": "`print` escribe una línea y añade un salto al final. Un texto multiplicado por un número se repite, y `len` da su longitud.",
+  "ej": ">>> print(\"ab\" * 3)\nababab\n>>> len(\"hola\")\n4"
+ },
+ "for": {
+  "t": "Bucle for y range (for loop)",
+  "d": "`for` repite un bloque una vez por elemento. `range(n)` va de 0 a n - 1, y `range(a, b)` de a hasta b - 1.",
+  "ej": ">>> for i in range(1, 4):\n...     print(i)\n1\n2\n3"
+ },
+ "while": {
+  "t": "Bucle while (while loop)",
+  "d": "`while` repite mientras la condición sea verdadera. Dentro debe cambiar algo que en algún momento la vuelva falsa; si no, el bucle es infinito.",
+  "ej": ">>> n = 20\n>>> while n > 5:\n...     n = n // 2\n>>> n\n5"
+ },
+ "defecto": {
+  "t": "Valores por defecto (default values)",
+  "d": "Un parámetro con `=` es opcional. Los parámetros opcionales van después de los obligatorios.",
+  "ej": ">>> def saludo(nombre, texto=\"Hola\"):\n...     return texto + \" \" + nombre\n>>> saludo(\"Ana\")\n'Hola Ana'"
+ },
+ "if": {
+  "t": "Condicionales (if, elif, else)",
+  "d": "Python revisa las condiciones de arriba abajo y ejecuta solo la primera que se cumple. Por eso las más específicas van primero.",
+  "ej": ">>> t = 30\n>>> if t > 35:\n...     print(\"mucho calor\")\n... elif t > 25:\n...     print(\"calor\")\n... else:\n...     print(\"fresco\")\ncalor"
+ },
+ "bool": {
+  "t": "Booleanos y lógica (and, or, not)",
+  "d": "Una comparación ya vale `True` o `False` y puedes devolverla tal cual. `and` exige que se cumplan todas, y `or` al menos una.",
+  "ej": ">>> x = 7\n>>> x > 0 and x < 5\nFalse\n>>> 0 < x < 10\nTrue"
+ },
+ "rec": {
+  "t": "Recursión (recursion)",
+  "d": "Una función recursiva se llama a sí misma con un problema más pequeño. Necesita un caso base (base case) que se resuelve directo y un paso que se acerque a él.",
+  "ej": ">>> def contar(n):\n...     if n == 0:\n...         return 0\n...     return 1 + contar(n - 1)\n>>> contar(4)\n4"
+ },
+ "mitad": {
+  "t": "Dividir a la mitad (divide and conquer)",
+  "d": "Si en cada paso el problema se reduce a la mitad, bastan unos log₂(n) pasos: para un millón, unos 20. Por eso O(log n) es tan rápido.",
+  "ej": ">>> n, pasos = 1000000, 0\n>>> while n > 1:\n...     n //= 2\n...     pasos += 1\n>>> pasos\n19"
+ },
+ "acum": {
+  "t": "Patrón acumulador (accumulator)",
+  "d": "Crea una variable antes del bucle, actualízala en cada vuelta y úsala al final. Sirve para sumar, contar o ir llenando una lista.",
+  "ej": ">>> total = 0\n>>> for precio in [10, 20, 5]:\n...     total += precio\n>>> total\n35"
+ },
+ "busca": {
+  "t": "Búsqueda con salida temprana (early return)",
+  "d": "Al recorrer datos para encontrar algo, devuelve en cuanto lo halles. La respuesta negativa va después del bucle, cuando ya lo revisaste todo.",
+  "ej": ">>> def hay_negativo(nums):\n...     for x in nums:\n...         if x < 0:\n...             return True\n...     return False\n>>> hay_negativo([3, -1, 5])\nTrue"
+ },
+ "float": {
+  "t": "Precisión de los decimales (floating point)",
+  "d": "Los decimales se guardan de forma aproximada. Para compararlos, mira si la diferencia es menor que una tolerancia en lugar de usar `==`.",
+  "ej": ">>> 0.1 + 0.2 == 0.3\nFalse\n>>> abs(0.1 + 0.2 - 0.3) < 1e-9\nTrue"
+ },
+ "str": {
+  "t": "Métodos de texto (string methods)",
+  "d": "Los textos son inmutables: cada método devuelve uno nuevo. Los más usados son `lower`, `upper`, `strip`, `replace`, `split`, `isupper` e `isalnum`.",
+  "ej": ">>> \"  Hola \".strip().lower()\n'hola'\n>>> \"a,b\".split(\",\")\n['a', 'b']"
+ },
+ "join": {
+  "t": "Construir texto (join)",
+  "d": "Junta las partes en una lista y únelas con `separador.join(lista)`. El separador queda solo entre los elementos.",
+  "ej": ">>> \"-\".join([\"a\", \"b\", \"c\"])\n'a-b-c'"
+ },
+ "slice": {
+  "t": "Índices y rebanadas (indexing, slicing)",
+  "d": "`t[a:b]` toma desde a hasta b - 1. Los negativos cuentan desde el final y `[::-1]` invierte. Una rebanada nunca da error por pasarse del final.",
+  "ej": ">>> t = [10, 20, 30, 40]\n>>> t[:2], t[-1], t[::-1]\n([10, 20], 40, [40, 30, 20, 10])"
+ },
+ "regex": {
+  "t": "Expresiones regulares (regex)",
+  "d": "`\\d` es un dígito, `\\w` una letra, número o `_`, `+` significa uno o más y los paréntesis capturan un grupo. `re.search` encuentra y `re.sub` reemplaza.",
+  "ej": ">>> import re\n>>> m = re.search(r\"(\\d+) años\", \"tengo 27 años\")\n>>> m.group(1)\n'27'\n>>> re.sub(r\"\\d\", \"#\", \"a1b2\")\n'a#b#'"
+ },
+ "lista": {
+  "t": "Crear y llenar listas (lists)",
+  "d": "Empieza con `[]` y agrega con `append`. Para no alterar la lista recibida, construye una nueva en vez de modificarla.",
+  "ej": ">>> dobles = []\n>>> for x in [1, 2]:\n...     dobles.append(x * 2)\n>>> dobles\n[2, 4]"
+ },
+ "alias": {
+  "t": "Alias y mutabilidad (aliasing)",
+  "d": "Asignar no copia: dos nombres pueden apuntar a la misma lista u objeto, y un cambio se ve desde ambos. Los valores por defecto se crean una sola vez, al definir la función.",
+  "ej": ">>> a = [1]\n>>> b = a\n>>> c = a + [2]\n>>> b.append(9)\n>>> a, c\n([1, 9], [1, 2])"
+ },
+ "set": {
+  "t": "Conjuntos (sets)",
+  "d": "Un `set` no guarda repetidos y comprobar si algo está dentro es casi inmediato, O(1). `&` da lo común, `|` lo de ambos y `-` lo que sobra.",
+  "ej": ">>> vistos = {1, 2}\n>>> vistos.add(3)\n>>> 3 in vistos, {1, 2} & {2, 5}\n(True, {2})"
+ },
+ "dict": {
+  "t": "Diccionarios (dictionaries)",
+  "d": "Asocian una clave con un valor y buscan por clave en O(1). `d.items()` recorre pares y `d.get(k, x)` devuelve x si la clave no existe.",
+  "ej": ">>> edad = {\"Ana\": 30}\n>>> edad[\"Luis\"] = 25\n>>> edad.get(\"Eva\", 0)\n0"
+ },
+ "contar": {
+  "t": "Contar con un diccionario (counting)",
+  "d": "Por cada elemento, toma la cuenta que llevas (0 si es nuevo) y súmale 1.",
+  "ej": ">>> votos = {}\n>>> for v in [\"si\", \"no\", \"si\"]:\n...     votos[v] = votos.get(v, 0) + 1\n>>> votos\n{'si': 2, 'no': 1}"
+ },
+ "grupo": {
+  "t": "Agrupar en un diccionario (grouping)",
+  "d": "Cada clave guarda una lista. `setdefault(clave, [])` la crea si falta y la devuelve, lista para agregar.",
+  "ej": ">>> por_largo = {}\n>>> for w in [\"sol\", \"mar\", \"luna\"]:\n...     por_largo.setdefault(len(w), []).append(w)\n>>> por_largo\n{3: ['sol', 'mar'], 4: ['luna']}"
+ },
+ "memo": {
+  "t": "Memoización (memoization)",
+  "d": "Guarda cada resultado en un diccionario. Antes de calcular, mira si ya está. Evita repetir trabajo en recursiones que se cruzan.",
+  "ej": ">>> cache = {}\n>>> def cuadrado(n):\n...     if n not in cache:\n...         cache[n] = n * n\n...     return cache[n]\n>>> cuadrado(4), cache\n(16, {4: 16})"
+ },
+ "orden": {
+  "t": "Ordenar con clave (sort key)",
+  "d": "`sorted(datos, key=f)` ordena por lo que devuelve `f`. Si devuelve una tupla, el segundo valor desempata, y un signo menos invierte el orden de un número.",
+  "ej": ">>> notas = [(\"Ana\", 15), (\"Luis\", 18), (\"Eva\", 15)]\n>>> sorted(notas, key=lambda n: (-n[1], n[0]))\n[('Luis', 18), ('Ana', 15), ('Eva', 15)]"
+ },
+ "tupla": {
+  "t": "Tuplas (tuples)",
+  "d": "Agrupan valores y no se modifican. Sirven para devolver varios resultados, como claves de diccionario y para comparar elemento por elemento.",
+  "ej": ">>> def extremos(t):\n...     return t[0], t[-1]\n>>> primero, ultimo = extremos([4, 5, 6])\n>>> ultimo\n6\n>>> (1, 9) < (2, 0)\nTrue"
+ },
+ "args": {
+  "t": "Argumentos variables (*args, **kwargs)",
+  "d": "`*args` reúne los argumentos sueltos en una tupla y `**kwargs` los que llevan nombre en un diccionario. Al llamar, `*` y `**` hacen lo contrario.",
+  "ej": ">>> def ver(*args, **kwargs):\n...     return args, kwargs\n>>> ver(1, 2, color=\"rojo\")\n((1, 2), {'color': 'rojo'})"
+ },
+ "zip": {
+  "t": "Recorrer en paralelo (zip, enumerate)",
+  "d": "`zip(a, b)` empareja elementos por posición y se detiene en la más corta. `enumerate(t)` da el índice junto al valor.",
+  "ej": ">>> list(zip([1, 2], [\"a\", \"b\"]))\n[(1, 'a'), (2, 'b')]\n>>> list(enumerate(\"xy\"))\n[(0, 'x'), (1, 'y')]"
+ },
+ "archivo": {
+  "t": "Leer y escribir archivos (files)",
+  "d": "`with open(ruta) as f` abre el archivo y lo cierra solo. `f.read()` trae todo y `for linea in f` va línea por línea. Para escribir, abre con `\"w\"`.",
+  "ej": ">>> with open(\"demo.txt\", \"w\") as f:\n...     n = f.write(\"uno\\ndos\\n\")\n>>> with open(\"demo.txt\") as f:\n...     for linea in f:\n...         print(linea.strip())\nuno\ndos"
+ },
+ "hash": {
+  "t": "Funciones hash (hashing)",
+  "d": "Un hash resume cualquier contenido en un texto corto de tamaño fijo. Contenidos iguales dan siempre el mismo hash.",
+  "ej": ">>> import hashlib\n>>> hashlib.sha256(b\"hola\").hexdigest()[:8]\n'b221d9db'"
+ },
+ "exc": {
+  "t": "Excepciones (exceptions)",
+  "d": "`raise` lanza un error. `try` ejecuta código que puede fallar y `except` decide qué hacer con ese tipo de error.",
+  "ej": ">>> def leer(texto):\n...     try:\n...         return int(texto)\n...     except ValueError:\n...         return None\n>>> leer(\"12\"), leer(\"x\")\n(12, None)"
+ },
+ "clase": {
+  "t": "Clases y objetos (classes, objects)",
+  "d": "Una clase es un molde. `__init__` se ejecuta al crear cada objeto y guarda sus datos en `self`. Los métodos son funciones que reciben ese `self`.",
+  "ej": ">>> class Perro:\n...     def __init__(self, nombre):\n...         self.nombre = nombre\n...     def saludar(self):\n...         return \"Guau, soy \" + self.nombre\n>>> Perro(\"Toby\").saludar()\n'Guau, soy Toby'"
+ },
+ "atrib": {
+  "t": "Atributos de un objeto (attributes)",
+  "d": "Con el punto lees y asignas datos de un objeto: `p.x = 3`. Una función puede crear un objeto, llenarlo y devolverlo.",
+  "ej": ">>> class Caja:\n...     pass\n>>> c = Caja()\n>>> c.alto = 5\n>>> c.alto\n5"
+ },
+ "pura": {
+  "t": "Funciones puras y copias (pure functions)",
+  "d": "Una función pura devuelve algo nuevo sin tocar lo que recibió. `copy.copy(objeto)` te da un objeto aparte para modificar.",
+  "ej": ">>> import copy\n>>> a = {\"x\": 1}\n>>> b = copy.copy(a)\n>>> b[\"x\"] = 9\n>>> a\n{'x': 1}"
+ },
+ "especial": {
+  "t": "Métodos especiales (special methods)",
+  "d": "Python los llama por ti: `__str__` al imprimir, `__eq__` con `==` y `__add__` con `+`.",
+  "ej": ">>> class Soles:\n...     def __init__(self, n):\n...         self.n = n\n...     def __eq__(self, otro):\n...         return self.n == otro.n\n>>> Soles(5) == Soles(5)\nTrue"
+ },
+ "encadena": {
+  "t": "Devolver self (method chaining)",
+  "d": "Si un método termina con `return self`, puedes llamar a otro a continuación. Es el estilo de scikit-learn: `modelo.fit(X).predict(X)`.",
+  "ej": ">>> class Suma:\n...     n = 0\n...     def mas(self, x):\n...         self.n += x\n...         return self\n>>> Suma().mas(2).mas(3).n\n5"
+ },
+ "hereda": {
+  "t": "Herencia (inheritance)",
+  "d": "`class Hija(Padre)` recibe todos los métodos del padre. Puede agregar otros o sobrescribirlos, y con `super()` llama a la versión del padre.",
+  "ej": ">>> class Animal:\n...     def __init__(self, nombre):\n...         self.nombre = nombre\n>>> class Gato(Animal):\n...     def __init__(self, nombre, color):\n...         super().__init__(nombre)\n...         self.color = color\n>>> g = Gato(\"Misu\", \"gris\")\n>>> g.nombre, g.color\n('Misu', 'gris')"
+ },
+ "pila": {
+  "t": "Pila (stack)",
+  "d": "El último en entrar es el primero en salir. Una lista sirve de pila: `append` pone arriba y `pop` quita de arriba.",
+  "ej": ">>> platos = []\n>>> platos.append(\"a\")\n>>> platos.append(\"b\")\n>>> platos.pop()\n'b'"
+ },
+ "punteros": {
+  "t": "Dos punteros (two pointers)",
+  "d": "Usa dos índices que avanzan según una regla. Como cada uno recorre los datos una sola vez, el costo es O(n).",
+  "ej": ">>> t = [1, 2, 3, 4]\n>>> i, j = 0, len(t) - 1\n>>> while i < j:\n...     print(t[i] + t[j])\n...     i += 1\n...     j -= 1\n5\n5"
+ },
+ "ventana": {
+  "t": "Ventana deslizante (sliding window)",
+  "d": "Observa un tramo de los datos y muévelo. En cada paso actualiza solo lo que entra y lo que sale, sin recalcular todo.",
+  "ej": ">>> t = [4, 1, 7]\n>>> suma = t[0] + t[1]\n>>> suma = suma + t[2] - t[0]  # ahora cubre t[1] y t[2]\n>>> suma\n8"
+ },
+ "bigo": {
+  "t": "Costo de un algoritmo (Big O)",
+  "d": "Un bucle es O(n) y un bucle dentro de otro, O(n²). `x in lista` también recorre la lista; en un `set` o un `dict` es casi inmediato.",
+  "ej": "# 100 000 elementos:\n#   O(n)   → 100 mil pasos\n#   O(n²)  → 10 mil millones de pasos"
+ },
+ "compr": {
+  "t": "Comprensiones (comprehensions)",
+  "d": "`[expresión for x in datos if condición]` crea una lista en una línea. Con llaves creas diccionarios o conjuntos.",
+  "ej": ">>> [w.upper() for w in [\"a\", \"bb\"] if len(w) > 1]\n['BB']\n>>> {w: len(w) for w in [\"a\", \"bb\"]}\n{'a': 1, 'bb': 2}"
+ },
+ "fvalor": {
+  "t": "Funciones como valores (first-class functions)",
+  "d": "Una función se puede guardar, pasar como argumento o devolver. Si defines una dentro de otra, la interior recuerda las variables de la exterior (closure).",
+  "ej": ">>> def sumador(n):\n...     def suma(x):\n...         return x + n\n...     return suma\n>>> sumador(10)(5)\n15"
+ },
+ "counter": {
+  "t": "Counter y defaultdict (collections)",
+  "d": "`Counter(datos)` cuenta por ti. `defaultdict(list)` o `defaultdict(set)` crea el valor vacío la primera vez que usas una clave.",
+  "ej": ">>> from collections import Counter, defaultdict\n>>> Counter(\"banana\")[\"a\"]\n3\n>>> d = defaultdict(list)\n>>> d[\"x\"].append(1)\n>>> d[\"x\"]\n[1]"
+ },
+ "metrica": {
+  "t": "Métricas de clasificación (precision, recall)",
+  "d": "TP: predijiste 1 y era 1. FP: predijiste 1 y era 0. FN: predijiste 0 y era 1. Precision mira tus predicciones positivas; recall, los positivos reales.",
+  "ej": "# real:     1 0 1\n# predicho: 1 1 0\n#           TP FP FN"
+ },
+ "estad": {
+  "t": "Media y desviación (mean, standard deviation)",
+  "d": "La media es la suma entre la cantidad. La varianza es el promedio de las distancias a la media al cuadrado, y la desviación es su raíz.",
+  "ej": ">>> t = [2, 4]\n>>> m = sum(t) / len(t)\n>>> var = sum((x - m) ** 2 for x in t) / len(t)\n>>> m, var ** 0.5\n(3.0, 1.0)"
+ },
+ "grad": {
+  "t": "Descenso de gradiente (gradient descent)",
+  "d": "El gradiente indica hacia dónde crece el error. Mueves el parámetro un poco en sentido contrario, tantas veces como pasos indiques.",
+  "ej": ">>> w = 10\n>>> for _ in range(3):\n...     w = w - 0.5 * (2 * w) / 2  # error = w²\n>>> w\n1.25"
+ },
+ "datos": {
+  "t": "Formatos de datos (CSV, JSON)",
+  "d": "`csv.DictReader` lee filas como diccionarios de textos. `json.loads` convierte un texto JSON en objetos de Python y falla si está mal formado.",
+  "ej": ">>> import json\n>>> json.loads('{\"ok\": true}')\n{'ok': True}\n>>> float(\"7.5\") + 1\n8.5"
+ }
+}

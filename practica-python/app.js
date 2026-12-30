@@ -19,14 +19,14 @@ const CAPS = [
   'Herencia (Inheritance)',
   'Extras de Python (Python extras)'
 ];
-const NIV = ['', 'Fácil (Easy)', 'Media (Medium)', 'Difícil (Hard)'], CLAVE = 'practica-python-v1', LIMITE = 8000;
+const NIV = ['', 'Fácil (Easy)', 'Media (Medium)', 'Difícil (Hard)'], CLAVE = 'practica-python-v1', LIMITE = 5000, PAUSA = 700;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const liga = n => `https://allendowney.github.io/ThinkPython/chap${String(n).padStart(2, '0')}.html`;
 
 // Avance guardado: { id: { code, ok, tries } }
-let datos = {}, P = [], cap = 0, act = null, fin = 0, tic = 0;
+let datos = {}, P = [], TEO = {}, cap = 0, act = null, fin = 0, tic = 0;
 const limpio = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => v && typeof v === 'object')
   .map(([k, v]) => [k, { ...(typeof v.code === 'string' && { code: v.code }), ok: !!v.ok, tries: v.tries | 0 }]));
 try { datos = limpio(JSON.parse(localStorage.getItem(CLAVE))); } catch {}
@@ -37,7 +37,7 @@ const de = id => datos[id] ??= { ok: false, tries: 0 };
 let w, listo, n = 0, espera = null;
 function motor() {
   listo = new Promise((si, no) => {
-    w = new Worker('trabajador.js');
+    w = new Worker('trabajador.js?v=2');
     w.onerror = () => no(Error('No se pudo cargar Python. Revisa tu conexión y recarga la página.'));
     w.onmessage = ({ data }) => {
       if (data.listo) { si(); if (!espera) $('motor').textContent = 'Python listo'; }
@@ -65,11 +65,28 @@ const leer = () => ed ? ed.getValue() : $('codigo').value;
 const poner = v => { if (ed) { ed.setValue(v); ed.clearHistory(); } else $('codigo').value = v; };
 // En la entrevista se parte de cero y el código se guarda al terminar, para no pisar lo anterior mientras escribes.
 const conservar = () => { if (act && leer() !== act.start) { de(act.id).code = leer(); guardar(); } };
-const cambio = () => { if (!act || fin) return; const v = leer(); if (v === act.start && !datos[act.id]) return; de(act.id).code = v; guardar(); };
+const cambio = () => {
+  if (!act) return;
+  marcarLinea(null); $('res').classList.add('viejo');
+  clearTimeout(reposo); if ($('auto').checked) reposo = setTimeout(ejecutar, PAUSA);
+  const v = leer();
+  if (fin || (v === act.start && !datos[act.id])) return;
+  de(act.id).code = v; guardar();
+};
+// Pinta en rojo la línea del error y escribe la causa debajo.
+let marca = null, reposo = 0;
+function marcarLinea(x) {
+  if (marca) { ed.removeLineClass(marca.l, 'background', 'lin-mal'); ed.removeLineClass(marca.l, 'gutter', 'num-mal'); marca.w.clear(); marca = null; }
+  if (!ed || !x?.linea || x.linea > ed.lineCount()) return;
+  const l = ed.getLineHandle(x.linea - 1), n = document.createElement('div');
+  n.className = 'nota-mal'; n.textContent = `↑ Línea ${x.linea} · ${x.err}`;
+  ed.addLineClass(l, 'background', 'lin-mal'); ed.addLineClass(l, 'gutter', 'num-mal');
+  marca = { l, w: ed.addLineWidget(l, n, { coverGutter: true }) };
+}
 function editor() {
   if (window.CodeMirror) {
     ed = CodeMirror.fromTextArea($('codigo'), { mode: 'python', lineNumbers: true, indentUnit: 4, matchBrackets: true, autoCloseBrackets: true, inputStyle: 'contenteditable', screenReaderLabel: 'Editor de Python',
-      extraKeys: { Tab: c => c.somethingSelected() ? c.indentSelection('add') : c.execCommand('insertSoftTab'), 'Shift-Tab': 'indentLess', Esc: () => $('probar').focus() } });
+      extraKeys: { Tab: c => c.somethingSelected() ? c.indentSelection('add') : c.execCommand('insertSoftTab'), 'Shift-Tab': 'indentLess', Esc: () => $('correr').focus() } });
     ed.on('change', (_, c) => c.origin !== 'setValue' && cambio());
   } else $('codigo').addEventListener('input', cambio);
 }
@@ -98,57 +115,112 @@ function lista() {
   $('lista').hidden = !qs.length; $('vacio').hidden = !!qs.length;
 }
 
+// --- Glosario ---
+let G = null;
+async function glosario() {
+  if (!G) {
+    try { const r = await fetch('glosario.json?v=2'); if (!r.ok) throw 0; G = await r.json(); }
+    catch { $('gcuenta').textContent = 'No se pudo cargar el glosario. Recarga la página.'; return; }
+    $('gcap').innerHTML = '<option value="">Todos</option>' + CAPS.map((c, i) => G.some(g => g.ch === i + 1) ? `<option value="${i + 1}">${i + 1}. ${c}</option>` : '').join('');
+  }
+  const b = plano($('gbuscar').value.trim()), c = +$('gcap').value, o = $('gorden').value;
+  const gs = G.filter(g => (!c || g.ch === c) && (!b || plano([g.es, g.en, g.des, g.den].join(' ')).includes(b)))
+    // Primero lo que coincide en el nombre; después lo que solo coincide en la definición.
+    .sort((x, y) => (b && !plano(x.es + ' ' + x.en).includes(b)) - (b && !plano(y.es + ' ' + y.en).includes(b)) || (o === 'ch' ? x.ch - y.ch : 0) || (o === 'en' ? x.en.localeCompare(y.en, 'en') : x.es.localeCompare(y.es, 'es')));
+  $('gcuenta').textContent = gs.length ? `${gs.length} ${gs.length === 1 ? 'término' : 'términos'}` : 'Ningún término coincide con tu búsqueda.';
+  $('terminos').hidden = !gs.length;
+  $('terminos').innerHTML = gs.map(g => `<div><dt>${esc(g.es)}<span lang="en">${esc(g.en)}</span><a href="${liga(g.ch)}">Capítulo ${g.ch}</a></dt><dd><p>${esc(g.des)}</p><p lang="en">${esc(g.den)}</p></dd><dd><pre>${esc(g.ej)}</pre></dd></div>`).join('');
+}
+['gbuscar', 'gcap', 'gorden'].forEach(i => $(i).addEventListener('input', glosario));
+
 // --- Taller ---
-const codPrueba = t => esc(t[0]);
-function abrir(q) {
-  act = q;
+function enunciado(q) {
   const ent = fin > 0;
   $('enun').innerHTML = `<p class="meta"><span class="n${q.lv}">${NIV[q.lv]}</span> · <a href="${liga(q.ch)}">Capítulo ${q.ch}: ${CAPS[q.ch - 1]}</a></p>
     <h1>${esc(q.title)}</h1><p>${md(q.text)}</p><h2>Ejemplos</h2>
-    ${q.tests.slice(0, q.v).map(t => `<pre>&gt;&gt;&gt; ${codPrueba(t)}\n${t[2] === 'out' ? esc(salida(t[1])) : esc(t[1])}</pre>`).join('')}
-    ${ent ? '<p class="meta">Durante la entrevista, la pista y la solución están ocultas. Explica en voz alta tu enfoque y su complejidad (time complexity) antes de escribir.</p>'
-      : `<details><summary>Ver una pista (Hint)</summary><p>${md(q.hint)}</p></details><details><summary>Ver la solución (Solution)</summary><pre>${esc(q.sol)}</pre><p>${md(q.why)}</p></details>`}`;
-  poner(ent ? q.start : datos[q.id]?.code ?? q.start);
-  $('res').innerHTML = ''; $('expr').value = q.tests[0][0];
+    ${q.tests.slice(0, q.v).map(t => `<pre>&gt;&gt;&gt; ${esc(t[0])}\n${esc(t[2] === 'out' ? salida(t[1]) : t[1])}</pre>`).join('')}
+    ${ent ? '<p class="meta">Durante la entrevista, la teoría, las pistas y la solución están ocultas. Explica en voz alta tu enfoque y su complejidad (time complexity) antes de escribir.</p>'
+      : `<details id="teoria"><summary>Repaso de teoría (Theory review)</summary>${q.teo.map(k => TEO[k]).filter(Boolean).map(t => `<h3>${esc(t.t)}</h3><p>${md(t.d)}</p><pre>${esc(t.ej)}</pre>`).join('')}<p>¿Quieres más detalle? Lee el <a href="${liga(q.ch)}">capítulo ${q.ch} del libro</a> o busca el término en el <a href="#glosario">glosario</a>.</p></details>
+        <details><summary>Cómo plantearlo (Approach)</summary><ol class="pasos">${q.pasos.map(p => `<li>${md(p)}</li>`).join('')}</ol></details><details><summary>Ver una pista (Hint)</summary><p>${md(q.hint)}</p></details><details><summary>Ver la solución (Solution)</summary><pre>${esc(q.sol)}</pre><p>${md(q.why)}</p></details>`}`;
   const i = P.indexOf(q); $('ant').disabled = !i || ent; $('sig').disabled = i === P.length - 1 || ent;
+}
+function abrir(q) {
+  act = q; clearTimeout(reposo); marcarLinea(null);
+  enunciado(q);
+  poner(fin ? q.start : datos[q.id]?.code ?? q.start);
+  $('resp').innerHTML = ''; $('expr').value = q.tests[0][0];
   document.title = q.title + ' · Práctica de Python';
+  pendientes();
+  if ($('auto').checked && leer() !== q.start) ejecutar();
 }
 // Texto impreso esperado: '...\n' en Python se muestra como líneas reales.
 const salida = r => r.slice(1, -1).replace(/\\n/g, '\n').replace(/\n$/, '') || '(no imprime nada)';
-let ocupado = false;
-async function ejecutar(tests, modo) {
-  if (ocupado || !act) return;
-  ocupado = true; ['probar', 'enviar'].forEach(b => $(b).disabled = true);
-  const q = act, code = leer();
-  let r;
-  try { r = await correr(code, q.pre, tests); } catch (e) { r = { error: e.message }; }
-  ocupado = false; ['probar', 'enviar'].forEach(b => $(b).disabled = false);
-  let bien = false;
-  if (modo === 'enviar' && r.res) {
-    const d = de(q.id); d.tries++; d.code = d.code ?? code;
-    bien = r.res.length === tests.length && r.res.every(x => x.ok);
-    if (bien) d.ok = true;
-    guardar();
-  }
-  if (act === q) mostrar(r, tests, modo, bien);
+const icono = c => `<span class="ico" aria-hidden="true">${{ ok: '✓', mal: '✗' }[c] ?? '·'}</span>`;
+const fila = (c, et, call, cuerpo = '') => `<li class="caso ${c}">${icono(c)}<div><p><strong>${et}</strong> <code>${esc(call)}</code></p>${cuerpo}</div></li>`;
+function pendientes() {
+  $('res').classList.remove('viejo');
+  $('resumen').className = ''; $('resumen').textContent = `${act.tests.length} pruebas (tests) pendientes`;
+  $('extra').innerHTML = $('auto').checked ? '<p>Se ejecutan solas cuando dejas de escribir.</p>' : '<p>Pulsa Ejecutar pruebas cuando quieras comprobar tu código.</p>';
+  $('casos').innerHTML = act.tests.map(t => fila('', 'Pendiente', t[0])).join('');
 }
-function mostrar(r, tests, modo, bien) {
-  if (r.error) { $('res').innerHTML = `<h2 class="mal">No se pudo completar</h2><p>${esc(r.error)}</p>`; return; }
-  const ok = r.res.filter(x => x.ok).length;
-  const caso = x => `<div class="caso"><code>${esc(x.call)}</code>${modo === 'propia' ? '' : ` <strong class="${x.ok ? 'ok' : 'mal'}">${x.ok ? 'Correcto (Passed)' : 'Incorrecto (Failed)'}</strong>`}<dl>${
-    x.err ? `<dt>Error</dt><dd class="mal">${esc(x.err)}</dd>` : `<dt>Resultado (Output)</dt><dd>${esc(x.got)}</dd>`}${
-    x.want !== undefined && !x.ok ? `<dt>Esperado (Expected)</dt><dd>${esc(x.want)}</dd>` : ''}${x.out ? `<dt>Impreso (stdout)</dt><dd>${esc(x.out)}</dd>` : ''}</dl></div>`;
-  if (modo === 'propia') { $('res').innerHTML = '<h2>Tu llamada</h2>' + r.res.map(caso).join(''); return; }
-  if (modo === 'enviar') {
-    const malo = r.res.find(x => !x.ok), falta = bien && !fin && P.some(p => !datos[p.id]?.ok);
-    $('res').innerHTML = bien
-      ? `<h2 class="ok">Resuelto: pasaste los ${tests.length} tests</h2><p>${md(act.why)}</p>${falta ? '<button id="otro" class="pri">Siguiente sin resolver</button>' : ''}`
-      : `<h2 class="mal">Pasaste ${ok} de ${tests.length} tests</h2><p>Este es el primero que falla:</p>${caso(malo)}`;
-    if (falta) $('otro').onclick = proximo;
-    if (bien && fin) terminar(true);
+
+// Una ejecución a la vez. Si el código cambia mientras corre, se repite al terminar con la última versión.
+let ocupado = false, repetir = false;
+async function turno(q, code, tests) {
+  try { return await correr(code, q.pre, tests); } catch (e) { return { error: e.message }; }
+}
+async function ejecutar() {
+  clearTimeout(reposo);
+  if (!act) return;
+  if (ocupado) { repetir = true; return; }
+  ocupado = true; repetir = false;
+  const q = act, code = leer();
+  const r = await turno(q, code, q.tests);
+  ocupado = false;
+  if (act === q && leer() === code) mostrar(q, code, r);
+  else if (act && $('auto').checked && leer() !== act.start) repetir = true;
+  if (repetir) ejecutar();
+}
+const detalle = x => `<dl>${x.dif ? `<dt>Qué falla</dt><dd class="mal txt">${esc(x.dif)}</dd>` : ''}${
+  x.err ? `<dt>Error</dt><dd class="mal">${x.linea ? `Línea ${x.linea} · ` : ''}${esc(x.err)}</dd>${x.ayuda ? `<dt>Qué revisar</dt><dd class="txt">${esc(x.ayuda)}</dd>` : ''}` : `<dt>Obtenido (Output)</dt><dd>${esc(x.got)}</dd>`}${
+  x.want !== undefined ? `<dt>Esperado (Expected)</dt><dd>${esc(x.want)}</dd>` : ''}${x.out ? `<dt>Impreso (stdout)</dt><dd>${esc(x.out)}</dd>` : ''}</dl>`;
+function mostrar(q, code, r) {
+  $('res').classList.remove('viejo');
+  const n = q.tests.length;
+  if (r.error) {
+    marcarLinea(null);
+    $('resumen').className = 'mal'; $('resumen').textContent = 'No se pudo completar';
+    $('extra').innerHTML = `<p>${esc(r.error)}</p>`;
+    $('casos').innerHTML = q.tests.map(t => fila('mal', 'Sin terminar', t[0])).join('');
     return;
   }
-  $('res').innerHTML = `<h2 class="${ok === tests.length ? 'ok' : 'mal'}">${ok} de ${tests.length} ejemplos correctos</h2>${ok === tests.length ? '<p>Pulsa Enviar para comprobar también los casos ocultos (hidden tests).</p>' : ''}${r.res.map(caso).join('')}`;
+  const ok = r.res.filter(x => x.ok).length, bien = ok === n;
+  marcarLinea(r.res.find(x => x.linea));
+  if (code !== q.start) { const d = de(q.id); d.tries = 1; if (bien) { d.ok = true; d.code = code; } guardar(); }
+  $('resumen').className = bien ? 'ok' : 'mal';
+  $('resumen').textContent = bien ? `Resuelto: pasan las ${n} pruebas (All tests passed)` : `Pasan ${ok} de ${n} pruebas (tests)`;
+  const visto = new Set();
+  $('casos').innerHTML = q.tests.map((t, i) => {
+    const x = r.res[i];
+    if (x?.ayuda) { if (visto.has(x.ayuda)) x.ayuda = ''; else visto.add(x.ayuda); }
+    // Si el código no carga, el error se explica una vez y las demás pruebas fallan por lo mismo.
+    if (!x) return fila('mal', 'Falla (Failed)', t[0], '<p class="txt">Falla por el mismo error.</p>');
+    return x.ok ? fila('ok', 'Pasa (Passed)', x.call, x.out ? `<dl><dt>Impreso (stdout)</dt><dd>${esc(x.out)}</dd></dl>` : '') : fila('mal', 'Falla (Failed)', x.call, detalle(x));
+  }).join('');
+  if (bien && fin) terminar(true);
+  $('extra').innerHTML = bien ? `<p>${md(q.why)}</p>${P.some(p => !datos[p.id]?.ok) ? '<button id="otro" class="pri">Siguiente sin resolver</button>' : ''}` : '';
+}
+async function propia() {
+  const x = $('expr').value.trim(), q = act;
+  if (!x || !q || ocupado) return;
+  ocupado = true;
+  const r = await turno(q, leer(), [[x, null]]);
+  ocupado = false;
+  if (act === q) {
+    if (r.res) marcarLinea(r.res[0].linea ? r.res[0] : null);
+    $('resp').innerHTML = r.error ? `<p class="mal">${esc(r.error)}</p>` : `<div class="caso">${detalle(r.res[0])}</div>`;
+  }
+  if (repetir) ejecutar();
 }
 function proximo() {
   const i = act ? P.indexOf(act) + 1 : 0;
@@ -174,18 +246,19 @@ function terminar(quieto) {
   if (!fin) return;
   const usado = Math.round((25 * 60000 - (fin - Date.now())) / 60000);
   conservar(); clearInterval(tic); fin = 0; $('finent').hidden = true;
-  if (quieto) { $('reloj').textContent = `Resuelto en ${usado < 1 ? 'menos de 1' : usado} min`; const r = $('res').innerHTML; abrir(act); $('res').innerHTML = r; }
+  if (quieto) { $('reloj').textContent = `Resuelto en ${usado < 1 ? 'menos de 1' : usado} min`; enunciado(act); }
   else { $('reloj').hidden = true; if (act) abrir(act); }
 }
 
-// --- Rutas: #inicio y #p-<ejercicio> ---
+// --- Rutas: #inicio, #glosario y #p-<ejercicio> ---
 function ruta() {
   const q = P.find(q => '#p-' + q.id === location.hash);
   if (!fin) $('reloj').hidden = true;
   else if (act && act !== q) terminar();
-  $('inicio').hidden = !!q; $('taller').hidden = !q;
+  const enGlos = location.hash === '#glosario';
+  $('inicio').hidden = !!q || enGlos; $('glosario').hidden = !enGlos; $('taller').hidden = !q;
   if (q) { abrir(q); if (ed) ed.refresh(); if (!w) motor(); }
-  else { if (fin) terminar(); act = null; document.title = 'Práctica de Python'; pintar(); }
+  else { if (fin) terminar(); act = null; document.title = enGlos ? 'Glosario · Práctica de Python' : 'Práctica de Python'; enGlos ? glosario() : pintar(); }
   scrollTo(0, 0);
 }
 
@@ -195,17 +268,22 @@ $('limpiar').onclick = () => { $('buscar').value = $('nivel').value = $('estado'
 $('seguir').onclick = proximo; $('entrevista').onclick = empezar; $('finent').onclick = () => terminar();
 $('ant').onclick = () => location.hash = 'p-' + P[P.indexOf(act) - 1].id;
 $('sig').onclick = () => location.hash = 'p-' + P[P.indexOf(act) + 1].id;
-const probar = () => ejecutar(act.tests.slice(0, act.v), 'probar'), enviar = () => ejecutar(act.tests, 'enviar');
-$('probar').onclick = probar; $('enviar').onclick = enviar;
-$('propia').onsubmit = e => { e.preventDefault(); const x = $('expr').value.trim(); if (x) ejecutar([[x, null]], 'propia'); };
+$('correr').onclick = () => ejecutar();
+$('propia').onsubmit = e => { e.preventDefault(); propia(); };
+$('extra').onclick = e => { if (e.target.id === 'otro') proximo(); };
+try { $('auto').checked = localStorage.getItem(CLAVE + '-auto') !== 'no'; } catch {}
+$('auto').onchange = () => {
+  try { localStorage.setItem(CLAVE + '-auto', $('auto').checked ? 'si' : 'no'); } catch {}
+  if ($('auto').checked && leer() !== act.start) ejecutar(); else clearTimeout(reposo);
+};
 // Reiniciar guarda el código anterior para poder deshacer.
 let previo = null;
 $('reiniciar').onclick = () => {
-  if (previo && previo.id === act.id) { poner(previo.code); de(act.id).code = previo.code; previo = null; $('reiniciar').textContent = 'Reiniciar código'; guardar(); return; }
-  previo = { id: act.id, code: leer() }; poner(act.start); de(act.id).code = act.start; guardar(); $('reiniciar').textContent = 'Deshacer reinicio';
+  if (previo && previo.id === act.id) { poner(previo.code); de(act.id).code = previo.code; previo = null; $('reiniciar').textContent = 'Reiniciar código'; guardar(); marcarLinea(null); ejecutar(); return; }
+  previo = { id: act.id, code: leer() }; poner(act.start); de(act.id).code = act.start; guardar(); $('reiniciar').textContent = 'Deshacer reinicio'; clearTimeout(reposo); marcarLinea(null); pendientes();
 };
 addEventListener('hashchange', () => { previo = null; $('reiniciar').textContent = 'Reiniciar código'; ruta(); });
-addEventListener('keydown', e => { if (act && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopPropagation(); e.shiftKey ? enviar() : probar(); } }, true);
+addEventListener('keydown', e => { if (act && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopPropagation(); ejecutar(); } }, true);
 $('exportar').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' }));
   a.download = 'avance-practica-python.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -223,6 +301,7 @@ $('archivo').onchange = async e => {
 };
 
 editor();
-fetch('problemas.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { P = d; ruta(); })
+const traer = u => fetch(u + '?v=2').then(r => { if (!r.ok) throw 0; return r.json(); });
+Promise.all([traer('problemas.json'), traer('teoria.json').catch(() => ({}))]).then(([d, t]) => { P = d; TEO = t; ruta(); })
   .catch(() => $('avance').textContent = 'No se pudieron cargar los ejercicios. Recarga la página.');
 }

@@ -5,7 +5,7 @@ const listo = (async () => {
   importScripts(V + 'pyodide.js');
   const [py, src] = await Promise.all([
     loadPyodide({ indexURL: V }),
-    fetch('corrector.py').then(r => { if (!r.ok) throw Error('corrector.py ' + r.status); return r.text(); })
+    fetch('corrector.py?v=2').then(r => { if (!r.ok) throw Error('corrector.py ' + r.status); return r.text(); })
   ]);
   py.runPython(src);
   run = py.globals.get('_run');

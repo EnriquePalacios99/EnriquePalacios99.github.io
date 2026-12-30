@@ -10,14 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <main id="inicio" class="marco">
+  <nav class="tabs" aria-label="Secciones"><a href="#inicio" aria-current="page">Ejercicios</a><a href="#glosario">Glosario (Glossary)</a></nav>
   <header class="cab">
     <div>
       <h1>Práctica de Python</h1>
-      <p class="intro">Escribe tu solución, ejecútala aquí mismo y compruébala con pruebas (tests). Los ejercicios siguen los capítulos de <a href="https://allendowney.github.io/ThinkPython/">Think Python</a>.</p>
+      <p class="intro">Escribe tu solución, y las pruebas (tests) se ejecutan solas: verde si pasan, rojo si fallan, con el error señalado. Los ejercicios siguen los capítulos de <a href="https://allendowney.github.io/ThinkPython/">Think Python</a>.</p>
     </div>
     <div class="avance"><p id="avance" aria-live="polite"></p><progress id="barra" max="1" value="0" aria-labelledby="avance"></progress></div>
   </header>
@@ -45,9 +46,22 @@
   </footer>
 </main>
 
+<main id="glosario" class="marco" hidden>
+  <nav class="tabs" aria-label="Secciones"><a href="#inicio">Ejercicios</a><a href="#glosario" aria-current="page">Glosario (Glossary)</a></nav>
+  <h1>Glosario (Glossary)</h1>
+  <p class="intro">Cada término en español y en inglés, con su definición en ambos idiomas y un ejemplo.</p>
+  <div class="filtros">
+    <label>Buscar en español o inglés<input id="gbuscar" type="search" placeholder="bucle, loop…" autocomplete="off"></label>
+    <label>Capítulo<select id="gcap"></select></label>
+    <label>Ordenar por<select id="gorden"><option value="es">Español (A-Z)</option><option value="en">Inglés (A-Z)</option><option value="ch">Capítulo</option></select></label>
+  </div>
+  <p id="gcuenta" role="status"></p>
+  <dl id="terminos"></dl>
+</main>
+
 <main id="taller" hidden>
   <div class="barra">
-    <a href="#inicio">← Ejercicios</a>
+    <a href="#inicio">← Ejercicios</a><a href="#glosario">Glosario</a>
     <span id="reloj" role="timer" hidden></span>
     <button id="finent" hidden>Terminar entrevista</button>
     <span class="nav"><button id="ant" aria-label="Ejercicio anterior">Anterior</button><button id="sig" aria-label="Ejercicio siguiente">Siguiente</button></span>
@@ -58,12 +72,17 @@
       <div class="edcab"><span>Tu solución</span><button id="reiniciar" class="enlace">Reiniciar código</button></div>
       <textarea id="codigo" aria-label="Editor de Python" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <div class="acciones">
-        <button id="probar" title="Ctrl + Enter">Probar ejemplos (Run)</button>
-        <button id="enviar" class="pri" title="Ctrl + Mayús + Enter">Enviar (Submit)</button>
+        <button id="correr" class="pri" title="Ctrl + Enter">Ejecutar pruebas (Run tests)</button>
+        <label class="chk"><input id="auto" type="checkbox" checked> Automáticas al escribir</label>
         <span id="motor" role="status"></span>
       </div>
+      <div id="res">
+        <h2 id="resumen" aria-live="polite"></h2>
+        <div id="extra"></div>
+        <ol id="casos"></ol>
+      </div>
       <form id="propia"><label for="expr">Prueba tu propia llamada</label><div><input id="expr" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Evaluar</button></div></form>
-      <div id="res" aria-live="polite"></div>
+      <div id="resp" aria-live="polite"></div>
     </section>
   </div>
 </main>
@@ -72,6 +91,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
