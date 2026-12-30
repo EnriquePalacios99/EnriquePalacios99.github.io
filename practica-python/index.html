@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de Python</title>
+<meta name="description" content="Ejercicios de Python con editor y corrección automática en el navegador, ordenados según los capítulos de Think Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='white' stroke='%230b64a8' stroke-width='7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="inicio" class="marco">
+  <header class="cab">
+    <div>
+      <h1>Práctica de Python</h1>
+      <p class="intro">Escribe tu solución, ejecútala aquí mismo y compruébala con tests. Los ejercicios siguen los capítulos de <a href="https://allendowney.github.io/ThinkPython/">Think Python</a>.</p>
+    </div>
+    <div class="avance"><p id="avance" aria-live="polite"></p><progress id="barra" max="1" value="0" aria-labelledby="avance"></progress></div>
+  </header>
+  <div class="acciones">
+    <button id="seguir" class="pri">Siguiente ejercicio</button>
+    <button id="entrevista">Simular entrevista (25 min)</button>
+  </div>
+  <div class="cuerpo">
+    <nav aria-label="Capítulos"><ol id="caps"></ol></nav>
+    <section aria-label="Ejercicios">
+      <div class="filtros">
+        <label>Buscar<input id="buscar" type="search" placeholder="diccionario, recursión…" autocomplete="off"></label>
+        <label>Dificultad<select id="nivel"><option value="">Todas</option><option value="1">Fácil</option><option value="2">Media</option><option value="3">Difícil</option></select></label>
+        <label>Estado<select id="estado"><option value="">Todos</option><option value="no">Sin resolver</option><option value="si">Resueltos</option></select></label>
+        <label class="chk"><input id="soloml" type="checkbox"> Útiles para entrevistas de ML y AI</label>
+      </div>
+      <ul id="lista"></ul>
+      <p id="vacio" hidden>Ningún ejercicio coincide. <button id="limpiar" class="enlace">Quitar filtros</button></p>
+    </section>
+  </div>
+  <footer>
+    <p>Tu avance se guarda solo en este navegador. <button id="exportar" class="enlace">Descargar copia</button> <button id="importar" class="enlace">Restaurar copia</button><input id="archivo" type="file" accept=".json,application/json" hidden></p>
+    <p id="aviso" role="status"></p>
+    <p>Los enunciados son originales. El orden de temas sigue <a href="https://allendowney.github.io/ThinkPython/">Think Python, 3.ª edición</a>, de Allen B. Downey (CC BY-NC-SA 4.0). También tienes las <a href="../rutas/">rutas de lectura</a>.</p>
+  </footer>
+</main>
+
+<main id="taller" hidden>
+  <div class="barra">
+    <a href="#inicio">← Ejercicios</a>
+    <span id="reloj" role="timer" hidden></span>
+    <button id="finent" hidden>Terminar entrevista</button>
+    <span class="nav"><button id="ant" aria-label="Ejercicio anterior">Anterior</button><button id="sig" aria-label="Ejercicio siguiente">Siguiente</button></span>
+  </div>
+  <div class="mesa">
+    <article id="enun"></article>
+    <section class="der">
+      <div class="edcab"><span>Tu solución</span><button id="reiniciar" class="enlace">Reiniciar código</button></div>
+      <textarea id="codigo" aria-label="Editor de Python" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="acciones">
+        <button id="probar" title="Ctrl + Enter">Probar ejemplos</button>
+        <button id="enviar" class="pri" title="Ctrl + Mayús + Enter">Enviar</button>
+        <span id="motor" role="status"></span>
+      </div>
+      <form id="propia"><label for="expr">Prueba tu propia llamada</label><div><input id="expr" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Evaluar</button></div></form>
+      <div id="res" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<noscript>Esta página necesita JavaScript para ejecutar Python.</noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
