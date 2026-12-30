@@ -17,7 +17,7 @@
   <header class="cab">
     <div>
       <h1>Práctica de Python</h1>
-      <p class="intro">Escribe tu solución, ejecútala aquí mismo y compruébala con tests. Los ejercicios siguen los capítulos de <a href="https://allendowney.github.io/ThinkPython/">Think Python</a>.</p>
+      <p class="intro">Escribe tu solución, ejecútala aquí mismo y compruébala con pruebas (tests). Los ejercicios siguen los capítulos de <a href="https://allendowney.github.io/ThinkPython/">Think Python</a>.</p>
     </div>
     <div class="avance"><p id="avance" aria-live="polite"></p><progress id="barra" max="1" value="0" aria-labelledby="avance"></progress></div>
   </header>
@@ -30,7 +30,7 @@
     <section aria-label="Ejercicios">
       <div class="filtros">
         <label>Buscar<input id="buscar" type="search" placeholder="diccionario, recursión…" autocomplete="off"></label>
-        <label>Dificultad<select id="nivel"><option value="">Todas</option><option value="1">Fácil</option><option value="2">Media</option><option value="3">Difícil</option></select></label>
+        <label>Dificultad<select id="nivel"><option value="">Todas</option><option value="1">Fácil (Easy)</option><option value="2">Media (Medium)</option><option value="3">Difícil (Hard)</option></select></label>
         <label>Estado<select id="estado"><option value="">Todos</option><option value="no">Sin resolver</option><option value="si">Resueltos</option></select></label>
         <label class="chk"><input id="soloml" type="checkbox"> Útiles para entrevistas de ML y AI</label>
       </div>
@@ -58,8 +58,8 @@
       <div class="edcab"><span>Tu solución</span><button id="reiniciar" class="enlace">Reiniciar código</button></div>
       <textarea id="codigo" aria-label="Editor de Python" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <div class="acciones">
-        <button id="probar" title="Ctrl + Enter">Probar ejemplos</button>
-        <button id="enviar" class="pri" title="Ctrl + Mayús + Enter">Enviar</button>
+        <button id="probar" title="Ctrl + Enter">Probar ejemplos (Run)</button>
+        <button id="enviar" class="pri" title="Ctrl + Mayús + Enter">Enviar (Submit)</button>
         <span id="motor" role="status"></span>
       </div>
       <form id="propia"><label for="expr">Prueba tu propia llamada</label><div><input id="expr" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Evaluar</button></div></form>

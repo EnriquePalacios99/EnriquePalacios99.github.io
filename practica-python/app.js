@@ -1,6 +1,25 @@
 {
-const CAPS = ['Programar como forma de pensar','Variables y sentencias','Funciones','Funciones e interfaces','Condicionales y recursión','Valores de retorno','Iteración y búsqueda','Textos y expresiones regulares','Listas','Diccionarios','Tuplas','Análisis y generación de texto','Archivos y bases de datos','Clases y funciones','Clases y métodos','Clases y objetos','Herencia','Extras de Python'];
-const NIV = ['', 'Fácil', 'Media', 'Difícil'], CLAVE = 'practica-python-v1', LIMITE = 8000;
+const CAPS = [
+  'Programar como forma de pensar (Programming as a way of thinking)',
+  'Variables y sentencias (Variables and statements)',
+  'Funciones (Functions)',
+  'Funciones e interfaces (Functions and interfaces)',
+  'Condicionales y recursión (Conditionals and recursion)',
+  'Valores de retorno (Return values)',
+  'Iteración y búsqueda (Iteration and search)',
+  'Textos y expresiones regulares (Strings and regular expressions)',
+  'Listas (Lists)',
+  'Diccionarios (Dictionaries)',
+  'Tuplas (Tuples)',
+  'Análisis y generación de texto (Text analysis and generation)',
+  'Archivos y bases de datos (Files and databases)',
+  'Clases y funciones (Classes and functions)',
+  'Clases y métodos (Classes and methods)',
+  'Clases y objetos (Classes and objects)',
+  'Herencia (Inheritance)',
+  'Extras de Python (Python extras)'
+];
+const NIV = ['', 'Fácil (Easy)', 'Media (Medium)', 'Difícil (Hard)'], CLAVE = 'practica-python-v1', LIMITE = 8000;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -34,7 +53,7 @@ async function correr(code, pre, tests) {
   $('motor').textContent = 'Ejecutando…';
   return new Promise(si => {
     const yo = ++n;
-    const t = setTimeout(() => { w.terminate(); espera = null; motor(); si({ error: `Tiempo agotado: tu código pasó de ${LIMITE / 1000} segundos. Revisa si hay un bucle infinito o si la solución es muy lenta.` }); }, LIMITE);
+    const t = setTimeout(() => { w.terminate(); espera = null; motor(); si({ error: `Tiempo agotado (Time Limit Exceeded): tu código pasó de ${LIMITE / 1000} segundos. Revisa si hay un bucle infinito (infinite loop) o si la solución es muy lenta.` }); }, LIMITE);
     espera = { n: yo, fin: d => { clearTimeout(t); espera = null; $('motor').textContent = 'Python listo'; si(d); } };
     w.postMessage({ n: yo, code, pre, tests: JSON.stringify(tests) });
   });
@@ -87,8 +106,8 @@ function abrir(q) {
   $('enun').innerHTML = `<p class="meta"><span class="n${q.lv}">${NIV[q.lv]}</span> · <a href="${liga(q.ch)}">Capítulo ${q.ch}: ${CAPS[q.ch - 1]}</a></p>
     <h1>${esc(q.title)}</h1><p>${md(q.text)}</p><h2>Ejemplos</h2>
     ${q.tests.slice(0, q.v).map(t => `<pre>&gt;&gt;&gt; ${codPrueba(t)}\n${t[2] === 'out' ? esc(salida(t[1])) : esc(t[1])}</pre>`).join('')}
-    ${ent ? '<p class="meta">Durante la entrevista, la pista y la solución están ocultas. Explica en voz alta tu enfoque y su complejidad antes de escribir.</p>'
-      : `<details><summary>Ver una pista</summary><p>${md(q.hint)}</p></details><details><summary>Ver la solución</summary><pre>${esc(q.sol)}</pre><p>${md(q.why)}</p></details>`}`;
+    ${ent ? '<p class="meta">Durante la entrevista, la pista y la solución están ocultas. Explica en voz alta tu enfoque y su complejidad (time complexity) antes de escribir.</p>'
+      : `<details><summary>Ver una pista (Hint)</summary><p>${md(q.hint)}</p></details><details><summary>Ver la solución (Solution)</summary><pre>${esc(q.sol)}</pre><p>${md(q.why)}</p></details>`}`;
   poner(ent ? q.start : datos[q.id]?.code ?? q.start);
   $('res').innerHTML = ''; $('expr').value = q.tests[0][0];
   const i = P.indexOf(q); $('ant').disabled = !i || ent; $('sig').disabled = i === P.length - 1 || ent;
@@ -116,9 +135,9 @@ async function ejecutar(tests, modo) {
 function mostrar(r, tests, modo, bien) {
   if (r.error) { $('res').innerHTML = `<h2 class="mal">No se pudo completar</h2><p>${esc(r.error)}</p>`; return; }
   const ok = r.res.filter(x => x.ok).length;
-  const caso = x => `<div class="caso"><code>${esc(x.call)}</code>${modo === 'propia' ? '' : ` <strong class="${x.ok ? 'ok' : 'mal'}">${x.ok ? 'Correcto' : 'Incorrecto'}</strong>`}<dl>${
-    x.err ? `<dt>Error</dt><dd class="mal">${esc(x.err)}</dd>` : `<dt>Resultado</dt><dd>${esc(x.got)}</dd>`}${
-    x.want !== undefined && !x.ok ? `<dt>Esperado</dt><dd>${esc(x.want)}</dd>` : ''}${x.out ? `<dt>Impreso</dt><dd>${esc(x.out)}</dd>` : ''}</dl></div>`;
+  const caso = x => `<div class="caso"><code>${esc(x.call)}</code>${modo === 'propia' ? '' : ` <strong class="${x.ok ? 'ok' : 'mal'}">${x.ok ? 'Correcto (Passed)' : 'Incorrecto (Failed)'}</strong>`}<dl>${
+    x.err ? `<dt>Error</dt><dd class="mal">${esc(x.err)}</dd>` : `<dt>Resultado (Output)</dt><dd>${esc(x.got)}</dd>`}${
+    x.want !== undefined && !x.ok ? `<dt>Esperado (Expected)</dt><dd>${esc(x.want)}</dd>` : ''}${x.out ? `<dt>Impreso (stdout)</dt><dd>${esc(x.out)}</dd>` : ''}</dl></div>`;
   if (modo === 'propia') { $('res').innerHTML = '<h2>Tu llamada</h2>' + r.res.map(caso).join(''); return; }
   if (modo === 'enviar') {
     const malo = r.res.find(x => !x.ok), falta = bien && !fin && P.some(p => !datos[p.id]?.ok);
@@ -129,7 +148,7 @@ function mostrar(r, tests, modo, bien) {
     if (bien && fin) terminar(true);
     return;
   }
-  $('res').innerHTML = `<h2 class="${ok === tests.length ? 'ok' : 'mal'}">${ok} de ${tests.length} ejemplos correctos</h2>${ok === tests.length ? '<p>Pulsa Enviar para comprobar también los casos ocultos.</p>' : ''}${r.res.map(caso).join('')}`;
+  $('res').innerHTML = `<h2 class="${ok === tests.length ? 'ok' : 'mal'}">${ok} de ${tests.length} ejemplos correctos</h2>${ok === tests.length ? '<p>Pulsa Enviar para comprobar también los casos ocultos (hidden tests).</p>' : ''}${r.res.map(caso).join('')}`;
 }
 function proximo() {
   const i = act ? P.indexOf(act) + 1 : 0;
